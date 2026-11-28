@@ -86,7 +86,7 @@ export function MemberRow({ userId, email, name, role, self }: { userId: string;
   return (
     <li className={`flex flex-wrap items-center gap-3 px-5 py-4 ${pending ? "opacity-60" : ""}`}>
       <span className="flex h-10 w-10 items-center justify-center rounded-full bg-copper-soft font-semibold text-copper">{(name || email).slice(0, 1).toUpperCase()}</span>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 basis-[calc(100%-52px)] sm:basis-auto">
         <p className="truncate font-medium">
           {name || email.split("@")[0]} {self && <Pill>Vous</Pill>}
         </p>
@@ -96,7 +96,7 @@ export function MemberRow({ userId, email, name, role, self }: { userId: string;
         value={role}
         disabled={self || pending}
         onChange={(e) => start(() => setRole(userId, e.target.value as "owner" | "editor"))}
-        className="admin-input w-auto py-1.5"
+        className="admin-input min-w-0 flex-1 py-1.5 sm:w-auto sm:flex-none"
         aria-label="Accès"
       >
         <option value="owner">{ROLE_LABEL.owner}</option>
