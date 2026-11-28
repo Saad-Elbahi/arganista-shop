@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
   return (
     <html lang="fr" className={`${sans.variable} ${ruqaa.variable} antialiased`}>
-      <body className="min-h-screen bg-[#f6f4f0] text-ink">{supabaseConfigured ? children : <SetupNotice />}</body>
+      <body className="min-h-screen bg-[#efeeeb] text-ink">{supabaseConfigured ? children : <SetupNotice />}</body>
     </html>
   );
 }

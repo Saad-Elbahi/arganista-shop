@@ -80,9 +80,9 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
       {rows.length === 0 ? (
         <Empty title={q || status ? "Aucune commande trouvée" : "Aucune commande pour l’instant"} text={q || status ? "Modifiez la recherche ou le filtre." : "Les commandes passées sur la boutique apparaîtront ici."} />
       ) : (
-        <div className="admin-card overflow-x-auto">
-          <table className="w-full min-w-[760px] text-sm">
-            <thead className="border-b border-line bg-[#faf8f5]">
+        <div className="admin-card overflow-x-auto p-3">
+          <table className="admin-table w-full min-w-[760px] text-sm">
+            <thead>
               <tr>
                 <th className="admin-th">Commande</th>
                 <th className="admin-th">Date</th>
@@ -95,7 +95,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
             </thead>
             <tbody className="divide-y divide-line/70">
               {rows.map((o) => (
-                <tr key={o.id} className={`hover:bg-[#faf8f5] ${o.status === "new" ? "bg-copper/[0.03]" : ""}`}>
+                <tr key={o.id} className={`hover:bg-[#f9f8f6] ${o.status === "new" ? "bg-copper/[0.03]" : ""}`}>
                   <td className="admin-td font-medium">
                     <Link href={`/admin/orders/${o.id}`} className="hover:text-leaf">
                       {o.status === "new" && <span className="me-2 inline-block h-2 w-2 rounded-full bg-copper" />}

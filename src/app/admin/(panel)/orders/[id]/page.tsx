@@ -43,8 +43,8 @@ export default async function OrderPage({ params }: PageProps<"/admin/orders/[id
 
           <section className="admin-card overflow-hidden">
             <h2 className="px-6 pt-6 font-semibold">Articles</h2>
-            <table className="mt-3 w-full text-sm">
-              <thead className="border-y border-line bg-[#faf8f5]">
+            <table className="admin-table mt-3 w-full text-sm">
+              <thead>
                 <tr>
                   <th className="admin-th ps-6">Produit</th>
                   <th className="admin-th text-end">Prix</th>
@@ -66,7 +66,7 @@ export default async function OrderPage({ params }: PageProps<"/admin/orders/[id
                 ))}
               </tbody>
             </table>
-            <dl className="space-y-2 border-t border-line bg-[#fcfbf9] px-6 py-4 text-sm">
+            <dl className="space-y-2 border-t border-line bg-[#f6f5f2] px-6 py-4 text-sm">
               <div className="flex justify-between"><dt className="text-taupe">Sous-total</dt><dd className="tabular-nums">{mad(Number(o.subtotal))}</dd></div>
               <div className="flex justify-between"><dt className="text-taupe">Livraison</dt><dd className="tabular-nums">{Number(o.shipping) === 0 ? "Gratuite" : mad(Number(o.shipping))}</dd></div>
               <div className="flex justify-between border-t border-line pt-2 text-base font-semibold"><dt>Total à encaisser</dt><dd className="tabular-nums">{mad(Number(o.total))}</dd></div>

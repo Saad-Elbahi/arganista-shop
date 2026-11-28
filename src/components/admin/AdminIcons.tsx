@@ -19,3 +19,9 @@ export const IconPrint = (p: P) => <svg {...b} {...p}><path d="M7 9V3h10v6M7 17H
 export const IconPhone = (p: P) => <svg {...b} {...p}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>;
 export const IconDownload = (p: P) => <svg {...b} {...p}><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg>;
 export const IconAlert = (p: P) => <svg {...b} {...p}><path d="M12 3 2 20h20z" /><path d="M12 10v4M12 17h.01" /></svg>;
+export const IconBell = (p: P) => <svg {...b} {...p}><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9" /><path d="M10 19a2 2 0 0 0 4 0" /></svg>;
+export const IconStore = (p: P) => <svg {...b} {...p}><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5.5 12v8h13v-8M10 20v-4.5h4V20" /></svg>;
+export const IconChevronDown = (p: P) => <svg {...b} {...p}><path d="m6 9 6 6 6-6" /></svg>;
+export const IconArrowUp = (p: P) => <svg {...b} {...p}><path d="M12 19V5M6 11l6-6 6 6" /></svg>;
+export const IconArrowDown = (p: P) => <svg {...b} {...p}><path d="M12 5v14M6 13l6 6 6-6" /></svg>;
+export const IconFilter = (p: P) => <svg {...b} {...p}><path d="M4 6h16M7 12h10M10 18h4" /></svg>;

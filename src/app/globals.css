@@ -92,32 +92,48 @@ html[dir="rtl"] .marquee {
   }
 }
 
-/* ───────── Admin UI ───────── */
+/* ───────── Admin UI (soft cards, pill controls) ───────── */
 @layer components {
   .admin-input {
-    @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm outline-none transition placeholder:text-taupe/70 focus:border-leaf focus:ring-2 focus:ring-leaf/15;
+    @apply w-full rounded-xl border border-transparent bg-[#f4f3f0] px-3.5 py-2.5 text-sm outline-none transition placeholder:text-taupe/70 focus:border-copper/40 focus:bg-white focus:ring-4 focus:ring-copper/10;
   }
   .admin-label {
     @apply mb-1.5 block text-xs font-medium text-taupe;
   }
   .admin-btn {
-    @apply inline-flex items-center gap-2 rounded-lg border border-line bg-white px-4 py-2 text-sm font-medium text-ink transition hover:border-ink/30 hover:bg-sand/40 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center gap-2 rounded-full bg-[#f1f0ed] px-4 py-2 text-sm font-medium text-ink transition hover:bg-[#e8e6e2] disabled:cursor-not-allowed disabled:opacity-50;
   }
   .admin-btn-primary {
-    @apply inline-flex items-center gap-2 rounded-lg bg-leaf px-4 py-2 text-sm font-medium text-cream shadow-sm transition hover:bg-leaf-dark disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-medium text-white transition hover:bg-black disabled:cursor-not-allowed disabled:opacity-60;
   }
   .admin-btn-danger {
-    @apply inline-flex items-center gap-2 rounded-lg border border-rose/30 bg-white px-4 py-2 text-sm font-medium text-rose transition hover:bg-blush disabled:opacity-50;
+    @apply inline-flex items-center gap-2 rounded-full bg-blush px-4 py-2 text-sm font-medium text-rose transition hover:bg-rose/15 disabled:opacity-50;
   }
   .admin-card {
-    @apply rounded-xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)];
+    @apply rounded-[22px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)];
+  }
+  /* inner soft tile inside a card */
+  .admin-tile {
+    @apply rounded-2xl bg-[#f6f5f2];
   }
   .admin-th {
-    @apply px-4 py-3 text-start text-[11px] font-semibold uppercase tracking-wider text-taupe;
+    @apply px-4 py-3 text-start text-xs font-medium text-taupe first:rounded-s-xl last:rounded-e-xl;
   }
   .admin-td {
-    @apply px-4 py-3 align-middle;
+    @apply px-4 py-3.5 align-middle;
   }
+  /* table header row: soft rounded band */
+  .admin-table thead tr {
+    @apply bg-[#f6f5f2];
+  }
+  .admin-table thead {
+    @apply border-0;
+  }
+}
+
+/* diagonal stripes used in charts */
+.bg-stripes-copper {
+  background-image: repeating-linear-gradient(135deg, #a5673f 0 6px, #c4865c 6px 12px);
 }
 
 @media print {

@@ -275,7 +275,7 @@ export function ProductForm({ initial, publicUrl }: { initial: ProductInput; pub
           >
             <div className="space-y-3">
               {p.variants.map((v, i) => (
-                <div key={v.id ?? `n${i}`} className="grid grid-cols-2 items-end gap-3 rounded-lg border border-line bg-[#fcfbf9] p-4 sm:grid-cols-[1.2fr_1fr_1fr_auto_auto]">
+                <div key={v.id ?? `n${i}`} className="grid grid-cols-2 items-end gap-3 rounded-lg border border-line bg-[#f6f5f2] p-4 sm:grid-cols-[1.2fr_1fr_1fr_auto_auto]">
                   <label className="col-span-2 block sm:col-span-1">
                     <span className="admin-label">Format {p.variants.length > 1 && <span className="text-rose">*</span>}</span>
                     <input value={v.label} onChange={(e) => setVariant(i, { label: e.target.value })} placeholder={p.variants.length > 1 ? "ex. 30 ml" : "Facultatif (format unique)"} className="admin-input" />

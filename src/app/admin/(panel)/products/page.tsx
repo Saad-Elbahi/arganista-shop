@@ -86,9 +86,9 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
           action={<Link href="/admin/products/new" className="admin-btn-primary"><IconPlus width={16} height={16} /> Nouveau produit</Link>}
         />
       ) : (
-        <div className="admin-card overflow-x-auto">
-          <table className="w-full min-w-[720px] text-sm">
-            <thead className="border-b border-line bg-[#faf8f5]">
+        <div className="admin-card overflow-x-auto p-3">
+          <table className="admin-table w-full min-w-[720px] text-sm">
+            <thead>
               <tr>
                 <th className="admin-th w-[46%]">Produit</th>
                 <th className="admin-th">Catégorie</th>
@@ -105,7 +105,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
                 const out = p.product_variants.filter((v) => !v.in_stock).length;
                 const promo = p.product_variants.some((v) => v.compare_at && Number(v.compare_at) > Number(v.price));
                 return (
-                  <tr key={p.id} className={`hover:bg-[#faf8f5] ${p.active ? "" : "opacity-60"}`}>
+                  <tr key={p.id} className={`hover:bg-[#f9f8f6] ${p.active ? "" : "opacity-60"}`}>
                     <td className="admin-td">
                       <Link href={`/admin/products/${p.id}`} className="flex items-center gap-3">
                         <span className="relative h-14 w-12 shrink-0 overflow-hidden rounded-md border border-line bg-[#f7f6f3]">

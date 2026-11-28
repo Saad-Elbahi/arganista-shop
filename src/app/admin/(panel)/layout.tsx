@@ -9,10 +9,10 @@ export default async function PanelLayout({ children }: LayoutProps<"/admin">) {
   const { count } = await supabase.from("orders").select("id", { count: "exact", head: true }).eq("status", "new");
 
   return (
-    <div className="lg:flex">
+    <div className="min-h-screen bg-[#efeeeb]">
       <AdminNav role={staff.role} name={staff.name} email={staff.email} newOrders={count ?? 0} signOut={signOut} />
-      <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 lg:py-10">
-        <div className="mx-auto max-w-6xl">{children}</div>
+      <main className="px-4 pb-12 pt-6 sm:px-6 lg:pt-8 xl:ps-24">
+        <div className="mx-auto max-w-[1400px]">{children}</div>
       </main>
     </div>
   );

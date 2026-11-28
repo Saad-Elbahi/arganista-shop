@@ -34,7 +34,7 @@ export default async function TeamPage() {
               <InviteRow key={i.email} email={i.email} name={i.full_name} role={i.role} link={i.link} />
             ))}
           </ul>
-          <div className="border-t border-line bg-[#fcfbf9] px-5 py-4 text-xs leading-relaxed text-taupe">
+          <div className="m-3 rounded-2xl bg-[#f6f5f2] px-5 py-4 text-xs leading-relaxed text-taupe">
             <p><strong className="text-ink">Accès complet</strong> : tout gérer — produits, commandes, équipe, paramètres de la boutique.</p>
             <p className="mt-1"><strong className="text-ink">Produits et commandes</strong> : ajoute et modifie les produits, traite les commandes.</p>
           </div>
