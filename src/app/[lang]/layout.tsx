@@ -14,7 +14,7 @@ import { Header, SocialRail } from "@/components/Header";
 import { Footer, WhatsAppFloat } from "@/components/Footer";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
-// calligraphic Arabic for the "Dar Arganista" name
+// calligraphic Arabic for the Arabic "Arganista" name
 const ruqaa = Aref_Ruqaa({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-ruqaa" });
 const arabic = Tajawal({ subsets: ["arabic"], weight: ["400", "500", "700"], variable: "--font-tajawal" });
 

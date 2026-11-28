@@ -74,7 +74,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
           <div className="p-6 sm:p-8">
             <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-copper"><Khatam size={16} /> {t.boutiqueTitle}</p>
             <div className="mt-2 flex flex-wrap items-baseline gap-x-4">
-              <h2 className="text-[26px] tracking-[-0.01em]">{name}</h2>
+              <h2 className="text-[24px] font-medium uppercase tracking-[0.14em]">{name}</h2>
               <span className="font-ruqaa text-[28px] leading-none text-copper" lang="ar" dir="rtl">{nameAr}</span>
             </div>
             <p className="mt-1 text-[15px]">{site.address}</p>

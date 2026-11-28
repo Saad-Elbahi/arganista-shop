@@ -9,8 +9,8 @@ export const site = {
   // Boutique (Google Maps: "Arganista Cosmetics Ourika")
   address: "Village Aghbalou, Setti Fadma, Ourika — Marrakech 42450",
   boutique: {
-    name: "Dar Arganista", // traditional name shown on the site
-    nameAr: "دار أركانيستا",
+    name: "Arganista", // name shown on the site
+    nameAr: "أركانيستا",
     mapsName: "Arganista Cosmetics Ourika", // name on Google Maps
     lat: 31.3061463,
     lng: -7.7335015,

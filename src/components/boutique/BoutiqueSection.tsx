@@ -54,7 +54,7 @@ export function BoutiqueCard({ lang, address }: { lang: Locale; address: string 
     <div className="arch flex flex-col items-center border border-copper/45 bg-linen p-1.5 shadow-[0_20px_50px_-30px_rgba(60,40,20,.45)]">
       <div className="arch flex h-full w-full flex-col items-center border border-copper/20 px-7 pb-8 pt-16 text-center">
         <Khatam size={30} className="text-copper" />
-        <h3 className="mt-4 text-[26px] leading-tight tracking-[-0.01em]">{b.name}</h3>
+        <h3 className="mt-4 text-[24px] font-medium uppercase leading-tight tracking-[0.14em]">{b.name}</h3>
         <a href={b.mapsUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-2 text-[13px] hover:underline">
           <Stars />
           <span className="text-ink/70">{fill(t.googleReviews, { rating: b.googleRating.toFixed(1).replace(".", ","), count: String(b.googleReviews) })}</span>
