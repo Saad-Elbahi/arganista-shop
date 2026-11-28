@@ -6,13 +6,19 @@ import { AccountForm, ShopSettingsForm } from "./SettingsForms";
 export const metadata: Metadata = { title: "Paramètres" };
 export const instant = false;
 
-export default async function SettingsPage() {
+export default async function SettingsPage({ searchParams }: PageProps<"/admin/settings">) {
   const { supabase, staff } = await requireStaff();
+  const reset = (await searchParams).reset === "1";
   const { data: shop } = await supabase.from("settings").select("*").eq("id", 1).maybeSingle();
 
   return (
     <>
       <PageHeader title="Paramètres" />
+      {reset && (
+        <p className="mb-6 rounded-lg border border-copper/30 bg-copper-soft px-4 py-3 text-sm">
+          Vous êtes connecté(e). Choisissez maintenant votre <strong>nouveau mot de passe</strong> dans « Mon compte », puis enregistrez.
+        </p>
+      )}
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         {staff.role === "owner" && shop ? (
           <section className="admin-card p-6">

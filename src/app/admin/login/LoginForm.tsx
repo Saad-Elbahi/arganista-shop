@@ -35,7 +35,10 @@ export function LoginForm() {
         <input name="email" type="email" autoComplete="email" required className="admin-input" />
       </label>
       <label className="mt-4 block">
-        <span className="mb-1.5 block text-xs font-medium text-taupe">Mot de passe</span>
+        <span className="mb-1.5 flex items-center justify-between text-xs font-medium text-taupe">
+          Mot de passe
+          <Link href="/admin/forgot" className="text-leaf underline-offset-4 hover:underline">Mot de passe oublié ?</Link>
+        </span>
         <input name="password" type="password" autoComplete="current-password" required className="admin-input" />
       </label>
       <button disabled={pending} className="admin-btn-primary mt-6 w-full justify-center py-3">

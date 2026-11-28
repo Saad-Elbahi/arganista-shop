@@ -16,9 +16,8 @@ export async function GET(req: NextRequest) {
       ? await supabase.auth.verifyOtp({ token_hash: tokenHash, type })
       : { error: new Error("missing code") };
 
-  const dest = url.clone();
-  dest.search = "";
-  dest.pathname = error ? "/admin/login" : "/admin";
-  if (error) dest.searchParams.set("e", "link");
-  return NextResponse.redirect(dest);
+  // optional ?next= (admin pages only), e.g. the password form after a reset link
+  const next = url.searchParams.get("next");
+  const target = !error && next?.startsWith("/admin/") && !next.startsWith("//") ? next : error ? "/admin/login?e=link" : "/admin";
+  return NextResponse.redirect(new URL(target, url.origin));
 }
