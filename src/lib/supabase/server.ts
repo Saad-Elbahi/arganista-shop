@@ -45,3 +45,10 @@ export function createAdminClient() {
   if (!supabaseSecret) return null;
   return createPlainClient(supabaseUrl, supabaseSecret, { auth: { persistSession: false, autoRefreshToken: false } });
 }
+
+/** Cookie-less client using the implicit flow: e-mail links carry the session themselves,
+ *  so they can be opened from any device (no PKCE verifier needed). */
+export function createEmailLinkClient() {
+  assertConfigured();
+  return createPlainClient(supabaseUrl, supabaseKey, { auth: { persistSession: false, autoRefreshToken: false, flowType: "implicit" } });
+}
