@@ -34,8 +34,9 @@ async function adminGate(req: NextRequest) {
   });
   const { data } = await supabase.auth.getClaims();
   const signedIn = Boolean(data?.claims);
-  const isLogin = req.nextUrl.pathname.startsWith("/admin/login");
-  if (!signedIn && !isLogin) {
+  const p = req.nextUrl.pathname;
+  const isPublic = p.startsWith("/admin/login") || p.startsWith("/admin/join") || p.startsWith("/admin/auth");
+  if (!signedIn && !isPublic) {
     const login = req.nextUrl.clone();
     login.pathname = "/admin/login";
     login.search = "";

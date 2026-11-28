@@ -168,7 +168,7 @@ export default async function Dashboard() {
       </section>
       {staff.role === "owner" && (
         <p className="mt-8 text-xs text-taupe">
-          Astuce : ajoutez vos collaborateurs depuis <Link href="/admin/team" className="underline">Équipe</Link> — <Pill>Éditeur</Pill> gère produits et commandes.
+          Astuce : ajoutez vos collaborateurs depuis <Link href="/admin/team" className="underline">Équipe</Link> : invitez-les par lien, avec un accès complet ou limité aux produits et commandes.
         </p>
       )}
     </>

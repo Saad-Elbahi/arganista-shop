@@ -58,7 +58,7 @@ export function AdminNav({ role, name, email, newOrders, signOut }: { role: "own
           </span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium">{name || email.split("@")[0]}</p>
-            <p className="text-[11px] text-taupe">{role === "owner" ? "Propriétaire" : "Éditeur"}</p>
+            <p className="text-[11px] text-taupe">{role === "owner" ? "Accès complet" : "Produits et commandes"}</p>
           </div>
           <form action={signOut}>
             <button title="Se déconnecter" className="rounded-md p-2 text-taupe hover:bg-black/[0.05] hover:text-ink">

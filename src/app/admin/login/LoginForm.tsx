@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Logo } from "@/components/Logo";
@@ -7,7 +8,9 @@ import { signIn } from "../actions";
 
 export function LoginForm() {
   const [state, action, pending] = useActionState(signIn, undefined);
-  const noAccess = useSearchParams().get("e") === "access";
+  const params = useSearchParams();
+  const noAccess = params.get("e") === "access";
+  const badLink = params.get("e") === "link";
 
   return (
     <form action={action} className="w-full max-w-sm">
@@ -18,6 +21,11 @@ export function LoginForm() {
       {noAccess && !state?.error && (
         <p className="mt-6 rounded-lg border border-copper/30 bg-copper-soft px-4 py-3 text-sm">
           Ce compte n’a pas encore accès à l’administration. Demandez au propriétaire de vous ajouter à l’équipe.
+        </p>
+      )}
+      {badLink && !state?.error && (
+        <p className="mt-6 rounded-lg border border-copper/30 bg-copper-soft px-4 py-3 text-sm">
+          Ce lien de confirmation a expiré ou a déjà été utilisé. Connectez-vous avec votre e-mail et votre mot de passe.
         </p>
       )}
       {state?.error && <p className="mt-6 rounded-lg border border-rose/30 bg-blush px-4 py-3 text-sm text-rose">{state.error}</p>}
@@ -33,6 +41,9 @@ export function LoginForm() {
       <button disabled={pending} className="admin-btn-primary mt-6 w-full justify-center py-3">
         {pending ? "Connexion…" : "Se connecter"}
       </button>
+      <p className="mt-6 text-center text-sm text-taupe">
+        Invité(e) dans l’équipe ? <Link href="/admin/join" className="text-leaf underline-offset-4 hover:underline">Créer mon compte</Link>
+      </p>
     </form>
   );
 }

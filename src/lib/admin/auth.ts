@@ -14,8 +14,9 @@ export const requireStaff = cache(async () => {
 
   let { data: row } = await supabase.from("staff").select("user_id, email, full_name, role").eq("user_id", data.user.id).maybeSingle();
   if (!row) {
-    // First account ever: becomes the owner automatically.
-    const { data: claimed } = await supabase.rpc("claim_ownership");
+    // First account ever becomes the owner; otherwise a pending invitation for this e-mail gives access.
+    const { data: owner } = await supabase.rpc("claim_ownership");
+    const claimed = owner || (await supabase.rpc("claim_invite")).data;
     if (claimed) {
       ({ data: row } = await supabase.from("staff").select("user_id, email, full_name, role").eq("user_id", data.user.id).maybeSingle());
     }
