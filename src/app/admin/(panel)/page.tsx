@@ -74,19 +74,19 @@ export default async function Dashboard() {
   return (
     <>
       <div className="mb-6">
-        <h1 className="text-[34px] font-medium leading-tight tracking-[-0.02em]">Bonjour, {hello}</h1>
+        <h1 className="text-[28px] font-medium leading-tight tracking-[-0.02em] sm:text-[34px]">Bonjour, {hello}</h1>
         <p className="mt-1 text-sm text-taupe">Suivez les commandes, les ventes et le stock de la boutique Arganista.</p>
       </div>
 
       {/* ── row 1 ── */}
-      <div className="grid gap-5 xl:grid-cols-[1fr_1.15fr_1.25fr]">
+      <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-[1fr_1.15fr_1.25fr] [&>*]:min-w-0">
         {/* revenue + order pipeline */}
         <section className="admin-card flex flex-col p-5">
           <div className="flex items-start justify-between">
             <p className="text-sm font-medium text-ink/70">Chiffre d’affaires · 30 jours</p>
             <span className="rounded-full bg-[#f3f2ef] px-2.5 py-1 text-[11px] font-medium text-ink/70">DH</span>
           </div>
-          <p className="mt-2 text-[34px] font-semibold tabular-nums tracking-tight">{mad(revenue)}</p>
+          <p className="mt-2 text-[30px] font-semibold tabular-nums tracking-tight sm:text-[34px]">{mad(revenue)}</p>
           <div className="mt-1 flex items-center gap-2 text-[11px] text-taupe">
             {pct(revenue, sum(before)) != null && <Change value={pct(revenue, sum(before))!} />}
             <span>par rapport aux 30 jours précédents</span>
@@ -118,7 +118,7 @@ export default async function Dashboard() {
         </section>
 
         {/* 4 KPI tiles, first one highlighted */}
-        <section className="admin-card grid grid-cols-2 gap-3 p-3">
+        <section className="admin-card grid grid-cols-2 gap-2 p-2 sm:gap-3 sm:p-3">
           <Stat
             tone="accent"
             label="Ventes aujourd’hui"
@@ -139,7 +139,7 @@ export default async function Dashboard() {
         </section>
 
         {/* sales chart */}
-        <section className="admin-card p-5">
+        <section className="admin-card p-5 md:col-span-2 xl:col-span-1">
           <h2 className="text-lg font-medium tracking-tight">Ventes</h2>
           <p className="text-xs text-taupe">Montant des commandes sur les 12 derniers jours</p>
           <div className="admin-tile mt-4 p-4">
@@ -183,7 +183,7 @@ export default async function Dashboard() {
       </div>
 
       {/* ── row 2 ── */}
-      <div className="mt-5 grid gap-5 xl:grid-cols-[1fr_2.4fr]">
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:mt-5 sm:gap-5 xl:grid-cols-[1fr_2.4fr] [&>*]:min-w-0">
         <div className="space-y-5">
           {/* delivery progress */}
           <section className="admin-card p-5">
@@ -241,10 +241,10 @@ export default async function Dashboard() {
         <section className="admin-card p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-lg font-medium tracking-tight">Dernières commandes</h2>
-            <div className="flex items-center gap-2">
-              <form action="/admin/orders" className="flex items-center gap-2 rounded-full border border-line px-3 py-2">
-                <IconSearch width={16} height={16} className="text-taupe" />
-                <input name="q" placeholder="Rechercher" className="w-36 bg-transparent text-sm outline-none placeholder:text-taupe" />
+            <div className="flex w-full items-center gap-2 sm:w-auto">
+              <form action="/admin/orders" className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line px-3 py-2 sm:flex-none">
+                <IconSearch width={16} height={16} className="shrink-0 text-taupe" />
+                <input name="q" placeholder="Rechercher" className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-taupe sm:w-36" />
               </form>
               <Link href="/admin/orders" className="flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm hover:bg-[#f6f5f2]">
                 Filtrer <IconFilter width={16} height={16} />
@@ -257,7 +257,28 @@ export default async function Dashboard() {
               <p className="mt-1 text-sm text-taupe">Les commandes passées sur la boutique apparaîtront ici en temps réel.</p>
             </div>
           ) : (
-            <div className="mt-4 overflow-x-auto">
+            <ul className="mt-4 space-y-2 sm:hidden">
+              {orders.slice(0, 7).map((o) => (
+                <li key={o.id}>
+                  <Link href={`/admin/orders/${o.id}`} className="flex items-center gap-3 rounded-2xl bg-[#f6f5f2] p-3 active:bg-[#efeeeb]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-xs font-semibold">{o.customer_name.slice(0, 1).toUpperCase()}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center justify-between gap-2">
+                        <span className="truncate text-sm font-medium">{o.customer_name}</span>
+                        <span className="shrink-0 text-sm font-semibold tabular-nums">{mad(Number(o.total))}</span>
+                      </span>
+                      <span className="mt-0.5 flex items-center justify-between gap-2 text-xs text-taupe">
+                        <span className="truncate">{o.number} · {o.city}</span>
+                        <StatusBadge status={o.status} />
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+          {orders.length > 0 && (
+            <div className="mt-4 hidden overflow-x-auto sm:block">
               <table className="admin-table w-full min-w-[640px] text-sm">
                 <thead>
                   <tr>

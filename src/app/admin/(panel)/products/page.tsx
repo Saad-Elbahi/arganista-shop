@@ -60,17 +60,17 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
       {sp.deleted && <p className="mb-4 rounded-lg border border-leaf/20 bg-leaf-soft px-4 py-3 text-sm text-leaf">Produit supprimé.</p>}
 
       <form className="admin-card mb-4 flex flex-wrap items-center gap-3 p-3">
-        <label className="relative min-w-56 flex-1">
+        <label className="relative w-full min-w-0 sm:w-auto sm:min-w-56 sm:flex-1">
           <IconSearch className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-taupe" width={16} height={16} />
           <input name="q" defaultValue={q} placeholder="Rechercher un produit…" className="admin-input ps-9" />
         </label>
-        <select name="c" defaultValue={cat} className="admin-input w-auto">
+        <select name="c" defaultValue={cat} className="admin-input min-w-0 flex-1 sm:w-auto sm:flex-none">
           <option value="">Toutes les catégories</option>
           {categories.map((c) => (
             <option key={c.key} value={c.key}>{fr.categories[c.key]}</option>
           ))}
         </select>
-        <select name="s" defaultValue={status} className="admin-input w-auto">
+        <select name="s" defaultValue={status} className="admin-input min-w-0 flex-1 sm:w-auto sm:flex-none">
           <option value="">Tous les statuts</option>
           <option value="active">En ligne</option>
           <option value="hidden">Masqués</option>
@@ -86,7 +86,35 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
           action={<Link href="/admin/products/new" className="admin-btn-primary"><IconPlus width={16} height={16} /> Nouveau produit</Link>}
         />
       ) : (
-        <div className="admin-card overflow-x-auto p-3">
+        <>
+        {/* phones: cards */}
+        <ul className="space-y-2 sm:hidden">
+          {rows.map((p) => {
+            const img = [...p.product_images].sort((a, b) => a.position - b.position)[0]?.url;
+            const prices = p.product_variants.map((v) => Number(v.price));
+            const min = Math.min(...prices), max = Math.max(...prices);
+            const out = p.product_variants.filter((v) => !v.in_stock).length;
+            return (
+              <li key={p.id} className={`flex items-center gap-3 rounded-2xl bg-white p-3 ${p.active ? "" : "opacity-60"}`}>
+                <Link href={`/admin/products/${p.id}`} className="flex min-w-0 flex-1 items-center gap-3">
+                  <span className="relative h-16 w-14 shrink-0 overflow-hidden rounded-xl bg-[#f6f5f2]">
+                    {img && <Image src={img} alt="" fill sizes="56px" className="object-cover" />}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-medium">{p.name.fr}</span>
+                    <span className="block text-xs text-taupe">{fr.categories[p.category as keyof typeof fr.categories] ?? p.category}</span>
+                    <span className="mt-1 flex items-center gap-2 text-xs">
+                      <span className="font-medium tabular-nums">{prices.length ? (min === max ? mad(min) : `${mad(min)} – ${mad(max)}`) : "—"}</span>
+                      {p.product_variants.length === 0 ? <Pill tone="red">Aucun format</Pill> : out === 0 ? <Pill tone="green">En stock</Pill> : <Pill tone={out === p.product_variants.length ? "red" : "amber"}>{out === p.product_variants.length ? "Rupture" : `${out} en rupture`}</Pill>}
+                    </span>
+                  </span>
+                </Link>
+                <ActiveToggle id={p.id} active={p.active} />
+              </li>
+            );
+          })}
+        </ul>
+        <div className="admin-card hidden overflow-x-auto p-3 sm:block">
           <table className="admin-table w-full min-w-[720px] text-sm">
             <thead>
               <tr>
@@ -138,6 +166,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
             </tbody>
           </table>
         </div>
+        </>
       )}
     </>
   );

@@ -12,7 +12,7 @@ export function PageHeader({ title, subtitle, back, actions }: { title: string; 
       )}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[34px] font-medium leading-tight tracking-[-0.02em]">{title}</h1>
+          <h1 className="text-[28px] font-medium leading-tight tracking-[-0.02em] sm:text-[34px]">{title}</h1>
           {subtitle && <p className="mt-1 text-sm text-taupe">{subtitle}</p>}
         </div>
         {actions && <div className="no-print flex flex-wrap items-center gap-2">{actions}</div>}
@@ -25,13 +25,13 @@ export function PageHeader({ title, subtitle, back, actions }: { title: string; 
 export function Stat({ label, value, hint, change, tone = "default", icon }: { label: string; value: React.ReactNode; hint?: React.ReactNode; change?: number | null; tone?: "default" | "accent" | "warn"; icon?: React.ReactNode }) {
   const accent = tone === "accent";
   return (
-    <div className={`relative flex flex-col justify-between rounded-[20px] p-5 ${accent ? "bg-gradient-to-br from-[#c98a5c] via-copper to-[#8a5232] text-white shadow-[0_14px_30px_-14px_rgba(165,103,63,.8)]" : "bg-[#f6f5f2]"}`}>
+    <div className={`relative flex min-w-0 flex-col justify-between rounded-[18px] p-4 sm:rounded-[20px] sm:p-5 ${accent ? "bg-gradient-to-br from-[#c98a5c] via-copper to-[#8a5232] text-white shadow-[0_14px_30px_-14px_rgba(165,103,63,.8)]" : "bg-[#f6f5f2]"}`}>
       <div className="flex items-start justify-between gap-3">
-        <p className={`text-[13px] font-medium ${accent ? "text-white/85" : "text-ink/70"}`}>{label}</p>
+        <p className={`text-[12px] font-medium leading-snug sm:text-[13px] ${accent ? "text-white/85" : "text-ink/70"}`}>{label}</p>
         {icon && <span className={`flex h-8 w-8 items-center justify-center rounded-full ${accent ? "bg-white/20" : "bg-white"} `}>{icon}</span>}
       </div>
-      <p className="mt-6 text-[28px] font-semibold tabular-nums leading-none tracking-tight">{value}</p>
-      <div className={`mt-3 flex items-center gap-2 text-[11px] ${accent ? "text-white/80" : "text-taupe"}`}>
+      <p className="mt-5 truncate text-[22px] font-semibold tabular-nums leading-none tracking-tight sm:mt-6 sm:text-[28px]">{value}</p>
+      <div className={`mt-3 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[11px] ${accent ? "text-white/80" : "text-taupe"}`}>
         {change != null && <Change value={change} onAccent={accent} />}
         {hint && <span className="truncate">{hint}</span>}
       </div>
