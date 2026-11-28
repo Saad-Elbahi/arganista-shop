@@ -21,7 +21,7 @@ export default async function TeamPage() {
       <PageHeader title="Équipe" subtitle="Les personnes qui peuvent gérer la boutique." />
       {invitesError && (
         <p className="mb-6 rounded-lg border border-copper/30 bg-copper-soft px-4 py-3 text-sm">
-          Les invitations ne sont pas encore activées : exécutez <code>supabase/migrations/0003_staff_invites.sql</code> dans Supabase → SQL Editor.
+          Les invitations ne sont pas encore activées : exécutez <code className="break-all">supabase/migrations/0003_staff_invites.sql</code> dans Supabase → SQL Editor.
         </p>
       )}
       <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
