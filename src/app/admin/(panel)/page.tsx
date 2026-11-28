@@ -67,7 +67,8 @@ export default async function Dashboard() {
   const best = [...top.values()].sort((a, b) => b.qty - a.qty).slice(0, 4);
   const outOfStock = (stockRes.data ?? []) as unknown as { label: string | null; products: { id: string; name: { fr: string } } | null }[];
 
-  const hello = staff.name?.split(" ")[0] ?? staff.email.split("@")[0];
+  const first = staff.name?.trim().split(/\s+/)[0] || staff.email.split("@")[0];
+  const hello = first.charAt(0).toUpperCase() + first.slice(1).toLowerCase();
   const deliveredRate = valid.length ? Math.round((delivered.length / valid.length) * 100) : 0;
 
   return (

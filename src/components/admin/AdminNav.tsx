@@ -43,7 +43,7 @@ export function AdminNav({ role, name, email, newOrders, signOut }: Props) {
       <header className="no-print sticky top-0 z-30 bg-[#efeeeb]/85 px-4 pt-4 backdrop-blur sm:px-6">
         <div className="mx-auto flex max-w-[1400px] items-center gap-3">
           <Link href="/admin" className="flex h-12 items-center rounded-full bg-white px-4 shadow-[0_1px_2px_rgba(0,0,0,.04)]">
-            <Logo className="h-9" />
+            <Logo className="h-10" priority />
           </Link>
 
           <nav className="mx-auto hidden items-center gap-1 rounded-full bg-white p-1.5 shadow-[0_1px_2px_rgba(0,0,0,.04)] md:flex">
