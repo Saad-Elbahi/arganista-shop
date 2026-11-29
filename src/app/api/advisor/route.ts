@@ -1,11 +1,14 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { getCatalog } from "@/lib/catalog";
 import { advisorSystemPrompt } from "@/lib/advisor/prompt";
-import { advisorLive, anthropicKey } from "@/lib/advisor/config";
+import { getVercelOidcToken } from "@vercel/oidc";
+import { advisorProvider, anthropicKey } from "@/lib/advisor/config";
 
 /** Beauty advisor chat: streams Claude's answer as plain text. */
 
-const MODEL = "claude-haiku-5-5"; // fast and low-cost (~$0.10 / $0.50 per million tokens)
+// Claude Haiku 5.5: fast and low-cost (~$0.10 / $0.50 per million tokens)
+const MODEL = { anthropic: "claude-haiku-5-5", gateway: "anthropic/claude-haiku-5.5" } as const;
+const GATEWAY_URL = "https://ai-gateway.vercel.sh";
 const MAX_MESSAGES = 24; // per conversation
 const MAX_CHARS = 1200; // per customer message
 const WINDOW_MS = 10 * 60_000;
@@ -71,25 +74,28 @@ export async function POST(req: Request) {
   if (!messages) return new Response("Conversation invalide ou trop longue.", { status: 400 });
   const lang = String((body as { lang?: string }).lang ?? "fr").slice(0, 2);
 
-  if (!advisorLive()) {
+  const provider = advisorProvider();
+  if (!provider) {
     if (process.env.NODE_ENV === "development") return new Response(demoStream(lang), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
     return new Response("La conseillère n'est pas disponible pour le moment.", { status: 503 });
   }
 
   const catalog = await getCatalog();
-  const client = new Anthropic({ apiKey: anthropicKey(), maxRetries: 1 });
+  const client =
+    provider === "anthropic"
+      ? new Anthropic({ apiKey: anthropicKey(), maxRetries: 1 })
+      : new Anthropic({ apiKey: process.env.AI_GATEWAY_API_KEY || (await getVercelOidcToken()), baseURL: GATEWAY_URL, maxRetries: 1 });
 
   const stream = client.messages.stream({
-    model: MODEL,
+    model: MODEL[provider],
     max_tokens: 2000, // thinking counts toward this; effort "low" keeps it short
     output_config: { effort: "low" }, // chat: fast, short answers
-    cache_control: { type: "ephemeral" }, // the system prompt (catalog) is reused across messages
-    system: advisorSystemPrompt(catalog),
-    messages: [
-      ...messages.map((m) => ({ role: m.role, content: m.text })),
+    system: [
+      { type: "text", text: advisorSystemPrompt(catalog), cache_control: { type: "ephemeral" } },
       // site language as a hint (the customer's own language wins)
-      { role: "system" as const, content: `Langue du site pour cette cliente : ${lang}. Réponds dans la langue de son dernier message.` },
+      { type: "text", text: `Langue du site pour cette cliente : ${lang}. Réponds dans la langue de son dernier message.` },
     ],
+    messages: messages.map((m) => ({ role: m.role, content: m.text })),
   });
 
   const enc = new TextEncoder();
@@ -108,9 +114,7 @@ export async function POST(req: Request) {
           controller.enqueue(enc.encode("Je ne peux pas répondre à cette demande. Pour toute question, notre équipe est disponible sur WhatsApp.\n[[whatsapp]]"));
         }
       } catch (err) {
-        const k = anthropicKey();
-        // diagnostics without exposing the key: prefix shape and length only
-        console.error("[advisor]", err instanceof Anthropic.APIError ? `${err.status} ${err.message}` : err, `(key: ${k.slice(0, 7)}…, ${k.length} chars)`);
+        console.error("[advisor]", provider, err instanceof Anthropic.APIError ? `${err.status} ${err.message}` : err);
         controller.enqueue(enc.encode(wrote ? "\n\n…" : "Désolée, je rencontre un petit souci technique. Réessayez dans un instant, ou écrivez-nous sur WhatsApp.\n[[whatsapp]]"));
       } finally {
         controller.close();
