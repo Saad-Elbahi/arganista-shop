@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { getCatalog } from "@/lib/catalog";
 import { advisorSystemPrompt } from "@/lib/advisor/prompt";
-import { advisorLive } from "@/lib/advisor/config";
+import { advisorLive, anthropicKey } from "@/lib/advisor/config";
 
 /** Beauty advisor chat: streams Claude's answer as plain text. */
 
@@ -77,7 +77,7 @@ export async function POST(req: Request) {
   }
 
   const catalog = await getCatalog();
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 1 });
+  const client = new Anthropic({ apiKey: anthropicKey(), maxRetries: 1 });
 
   const stream = client.messages.stream({
     model: MODEL,
@@ -108,7 +108,9 @@ export async function POST(req: Request) {
           controller.enqueue(enc.encode("Je ne peux pas répondre à cette demande. Pour toute question, notre équipe est disponible sur WhatsApp.\n[[whatsapp]]"));
         }
       } catch (err) {
-        console.error("[advisor]", err instanceof Anthropic.APIError ? `${err.status} ${err.message}` : err);
+        const k = anthropicKey();
+        // diagnostics without exposing the key: prefix shape and length only
+        console.error("[advisor]", err instanceof Anthropic.APIError ? `${err.status} ${err.message}` : err, `(key: ${k.slice(0, 7)}…, ${k.length} chars)`);
         controller.enqueue(enc.encode(wrote ? "\n\n…" : "Désolée, je rencontre un petit souci technique. Réessayez dans un instant, ou écrivez-nous sur WhatsApp.\n[[whatsapp]]"));
       } finally {
         controller.close();
