@@ -5,7 +5,7 @@ import { advisorLive } from "@/lib/advisor/config";
 
 /** Beauty advisor chat: streams Claude's answer as plain text. */
 
-const MODEL = "claude-opus-5-5";
+const MODEL = "claude-haiku-5-5"; // fast and low-cost (~$0.10 / $0.50 per million tokens)
 const MAX_MESSAGES = 24; // per conversation
 const MAX_CHARS = 1200; // per customer message
 const WINDOW_MS = 10 * 60_000;
@@ -79,13 +79,10 @@ export async function POST(req: Request) {
   const catalog = await getCatalog();
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 1 });
 
-  const stream = client.beta.messages.stream({
+  const stream = client.messages.stream({
     model: MODEL,
-    max_tokens: 2000,
+    max_tokens: 2000, // thinking counts toward this; effort "low" keeps it short
     output_config: { effort: "low" }, // chat: fast, short answers
-    // if a safety classifier declines, the API retries on a suitable fallback model in the same call
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
     cache_control: { type: "ephemeral" }, // the system prompt (catalog) is reused across messages
     system: advisorSystemPrompt(catalog),
     messages: [
