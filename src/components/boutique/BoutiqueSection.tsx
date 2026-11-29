@@ -3,6 +3,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { site } from "@/config/site";
 import { fill } from "@/lib/format";
 import { Khatam, StarDivider } from "@/components/moroccan/Ornaments";
+import Link from "next/link";
 import { BoutiqueGallery } from "./BoutiqueGallery";
 
 const b = site.boutique;
@@ -38,6 +39,11 @@ export function BoutiqueSection({ lang, address }: { lang: Locale; address: stri
     <section className="bg-zellige relative overflow-hidden bg-cream">
       <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 lg:px-16 lg:py-24">
         <DarHeading lang={lang} />
+        <p className="mt-4 text-center">
+          <Link href={`/${lang}/boutique-ourika`} className="text-sm font-medium text-leaf underline underline-offset-4 hover:text-leaf-dark">
+            {getDictionary(lang).store.navLabel} →
+          </Link>
+        </p>
         <div className="mt-12">
           <BoutiqueGallery photos={b.photos} alt={`${b.name} — huile d’argan, Ourika`} aside={<BoutiqueCard lang={lang} address={address} />} />
         </div>

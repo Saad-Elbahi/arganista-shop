@@ -65,7 +65,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         name: b.name,
         alternateName: [b.nameAr, b.mapsName],
         description: t.meta.description,
-        url: `${SITE_URL}/${lang}`,
+        url: `${SITE_URL}/${lang}/boutique-ourika`,
         image: b.photos.map((p) => `${SITE_URL}${p}`),
         telephone: `+212${b.phone.slice(1)}`,
         email: settings.email,

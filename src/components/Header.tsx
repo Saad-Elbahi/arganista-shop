@@ -204,6 +204,7 @@ export function Header() {
             </ul>
             <div className="mt-6 border-t border-line pt-4">
               <Link href={href("/about")} className="block py-3 text-[15px] hover:text-leaf">{t.nav.about}</Link>
+              <Link href={href("/boutique-ourika")} className="block py-3 text-[15px] hover:text-leaf">{t.store.navLabel}</Link>
               <Link href={href("/contact")} className="block py-3 text-[15px] hover:text-leaf">{t.nav.contact}</Link>
             </div>
           </nav>

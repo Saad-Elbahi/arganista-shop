@@ -10,6 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/shop", priority: 0.9, changeFrequency: "daily" },
     ...products.map((p) => ({ path: `/product/${p.slug}`, priority: 0.8, changeFrequency: "weekly" as const })),
     { path: "/about", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/boutique-ourika", priority: 0.8, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
   ];
   return pages.flatMap(({ path, priority, changeFrequency }) =>
