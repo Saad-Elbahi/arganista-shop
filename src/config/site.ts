@@ -21,6 +21,8 @@ export const site = {
     opens: "08:00",
     closes: "18:00",
     plusCode: "8748+FH Taljerft",
+    // "write a review" link from Google Business Profile
+    reviewUrl: "https://g.page/r/CVRMOrOG2FSEEBM/review",
     googleRating: 5.0,
     googleReviews: 6,
     photos: ["facade", "interieur", "etageres", "alveoles", "bocaux", "presentoir"].map((n) => `/images/boutique/${n}.jpg`),

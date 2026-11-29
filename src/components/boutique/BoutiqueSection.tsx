@@ -65,6 +65,9 @@ export function BoutiqueCard({ lang, address }: { lang: Locale; address: string 
           <Stars />
           <span className="text-ink/70">{fill(t.googleReviews, { rating: b.googleRating.toFixed(1).replace(".", ","), count: String(b.googleReviews) })}</span>
         </a>
+        <a href={b.reviewUrl} target="_blank" rel="noreferrer" className="mt-1 text-[12px] font-medium text-leaf underline underline-offset-4 hover:text-leaf-dark">
+          ★ {t.leaveReview}
+        </a>
         <p className="mt-4 text-sm leading-relaxed text-taupe">{t.visitText}</p>
 
         <dl className="mt-6 w-full space-y-4 border-t border-copper/20 pt-6 text-[15px]">

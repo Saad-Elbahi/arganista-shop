@@ -90,6 +90,9 @@ export default async function StorePage({ params }: PageProps<"/[lang]/boutique-
               {fill(t.rating, { rating: b.googleRating.toFixed(1).replace(".", ","), count: String(b.googleReviews) })}
               <span className="text-leaf">· {t.reviewsCta}</span>
             </a>
+            <a href={b.reviewUrl} target="_blank" rel="noreferrer" className="ms-3 text-sm font-medium text-leaf underline underline-offset-4">
+              ★ {d.contact.leaveReview}
+            </a>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={directionsUrl} target="_blank" rel="noreferrer" className="btn-primary px-7">{d.contact.directions}</a>
               <a href={`tel:+212${b.phone.slice(1)}`} className="btn-outline px-7">{d.contact.call} · <span dir="ltr">{b.phoneDisplay}</span></a>
