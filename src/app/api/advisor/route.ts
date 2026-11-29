@@ -89,7 +89,7 @@ export async function POST(req: Request) {
   const stream = client.messages.stream({
     model: MODEL[provider],
     max_tokens: 2000, // thinking counts toward this; effort "low" keeps it short
-    output_config: { effort: "low" }, // chat: fast, short answers
+    output_config: { effort: "medium" }, // understands Darija and mixed languages better; still fast and cheap with Haiku
     system: [
       { type: "text", text: advisorSystemPrompt(catalog), cache_control: { type: "ephemeral" } },
       // site language as a hint (the customer's own language wins)
