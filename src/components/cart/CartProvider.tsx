@@ -15,7 +15,7 @@ type CartCtx = {
   total: number;
   open: boolean;
   setOpen: (v: boolean) => void;
-  add: (slug: string, variantId: string, qty?: number) => void;
+  add: (slug: string, variantId: string, qty?: number, openDrawer?: boolean) => void;
   setQty: (slug: string, variantId: string, qty: number) => void;
   remove: (slug: string, variantId: string) => void;
   clear: () => void;
@@ -43,7 +43,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     if (loaded) localStorage.setItem(KEY, JSON.stringify(raw));
   }, [raw, loaded]);
 
-  const add = useCallback((slug: string, variantId: string, qty = 1) => {
+  const add = useCallback((slug: string, variantId: string, qty = 1, openDrawer = true) => {
     setRaw((cur) => {
       const i = cur.findIndex((l) => l.slug === slug && l.variantId === variantId);
       if (i === -1) return [...cur, { slug, variantId, qty }];
@@ -51,7 +51,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       next[i] = { ...next[i], qty: Math.min(99, next[i].qty + qty) };
       return next;
     });
-    setOpen(true);
+    if (openDrawer) setOpen(true);
   }, []);
 
   const setQty = useCallback((slug: string, variantId: string, qty: number) => {
