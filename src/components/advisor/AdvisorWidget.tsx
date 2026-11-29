@@ -28,7 +28,7 @@ const Send = (p: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-/** "Conseil beauté" chat: Nour, the Arganista AI advisor, recommends real catalog products. */
+/** "Conseil beauté" chat: the Arganista AI beauty advisor recommends real catalog products. */
 export function AdvisorWidget({ mode = "ai" }: { mode?: "ai" | "guided" }) {
   // falls back to the free guided advisor if the AI service is unavailable (e.g. no credit)
   const [fallback, setFallback] = useState(false);

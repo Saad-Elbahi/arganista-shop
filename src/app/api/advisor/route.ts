@@ -46,8 +46,8 @@ function parse(body: unknown): ChatMessage[] | null {
 function demoStream(lang: string) {
   const text =
     lang === "ar"
-      ? "مرحبا! أنا نور، مستشارة أركانيستا (وضع تجريبي). لبشرة جافة أنصحك بزيت الأركان التجميلي مساءً.\n[[p:huile-argan-cosmetique-bio]]"
-      : "Bonjour, je suis Nour, la conseillère Arganista (mode démo, sans clé API). Pour une peau sèche, je vous conseille l'**huile d'argan cosmétique** le soir, 2 à 3 gouttes sur le visage.\n[[p:huile-argan-cosmetique-bio]]\nVous voulez que je vous propose une routine complète ?";
+      ? "مرحبا بك في أركانيستا (وضع تجريبي). لبشرة جافة أنصحك بزيت الأركان التجميلي مساءً.\n[[p:huile-argan-cosmetique-bio]]"
+      : "Bonjour, je suis la conseillère beauté Arganista (mode démo, sans clé API). Pour une peau sèche, je vous conseille l'**huile d'argan cosmétique** le soir, 2 à 3 gouttes sur le visage.\n[[p:huile-argan-cosmetique-bio]]\nVous voulez que je vous propose une routine complète ?";
   const enc = new TextEncoder();
   return new ReadableStream({
     async start(c) {
