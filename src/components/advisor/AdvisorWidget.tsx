@@ -30,7 +30,9 @@ const Send = (p: React.SVGProps<SVGSVGElement>) => (
 
 /** "Conseil beauté" chat: Nour, the Arganista AI advisor, recommends real catalog products. */
 export function AdvisorWidget({ mode = "ai" }: { mode?: "ai" | "guided" }) {
-  const guided = mode === "guided";
+  // falls back to the free guided advisor if the AI service is unavailable (e.g. no credit)
+  const [fallback, setFallback] = useState(false);
+  const guided = mode === "guided" || fallback;
   const { t: dict, lang } = useI18n();
   const t = dict.advisor;
   const [open, setOpen] = useState(false);
@@ -78,6 +80,11 @@ export function AdvisorWidget({ mode = "ai" }: { mode?: "ai" | "guided" }) {
         body: JSON.stringify({ lang, messages: history }),
         signal: ctrl.signal,
       });
+      if (res.status === 503 && res.headers.get("x-advisor-fallback") === "guided") {
+        setMsgs(msgs);
+        setFallback(true);
+        return;
+      }
       if (!res.ok || !res.body) {
         const msg = (await res.text().catch(() => "")) || t.error;
         setMsgs([...history, { role: "assistant", text: `${msg}\n[[whatsapp]]` }]);

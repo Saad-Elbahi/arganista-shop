@@ -98,12 +98,28 @@ export async function POST(req: Request) {
     messages: messages.map((m) => ({ role: m.role, content: m.text })),
   });
 
+  // Wait for the first event: if the provider refuses the request itself (no credit, auth, quota),
+  // tell the widget to switch to the free guided advisor instead of showing an error.
+  const events = stream[Symbol.asyncIterator]();
+  let first: IteratorResult<Anthropic.MessageStreamEvent>;
+  try {
+    first = await events.next();
+  } catch (err) {
+    const status = err instanceof Anthropic.APIError ? err.status : undefined;
+    console.error("[advisor] unavailable", provider, status, err instanceof Error ? err.message : err);
+    return new Response("La conseillère n'est pas disponible pour le moment.", { status: 503, headers: { "x-advisor-fallback": "guided" } });
+  }
+
   const enc = new TextEncoder();
   const body$ = new ReadableStream({
     async start(controller) {
       let wrote = false;
+      const rest = { [Symbol.asyncIterator]: () => events };
       try {
-        for await (const event of stream) {
+        for await (const event of (async function* () {
+          if (!first.done) yield first.value;
+          yield* rest;
+        })()) {
           if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
             wrote = true;
             controller.enqueue(enc.encode(event.delta.text));
