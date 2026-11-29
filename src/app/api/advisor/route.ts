@@ -88,7 +88,7 @@ export async function POST(req: Request) {
 
   const stream = client.messages.stream({
     model: MODEL[provider],
-    max_tokens: 2000, // thinking counts toward this; effort "low" keeps it short
+    max_tokens: 4000, // thinking counts toward this; leaves room so answers are never cut
     output_config: { effort: "medium" }, // understands Darija and mixed languages better; still fast and cheap with Haiku
     system: [
       { type: "text", text: advisorSystemPrompt(catalog), cache_control: { type: "ephemeral" } },
