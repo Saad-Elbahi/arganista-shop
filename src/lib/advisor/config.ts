@@ -1,5 +1,9 @@
 import "server-only";
 
-/** The beauty advisor is shown only when an Anthropic API key is configured (or in local development, as a demo). */
-export const advisorEnabled = () => Boolean(process.env.ANTHROPIC_API_KEY) || process.env.NODE_ENV === "development";
+/**
+ * Beauty advisor mode:
+ * - "guided" (default, free): tap-to-answer questions with fixed recommendations, no AI.
+ * - "ai": Claude-powered chat, only when ANTHROPIC_API_KEY is configured (billed per conversation).
+ */
 export const advisorLive = () => Boolean(process.env.ANTHROPIC_API_KEY);
+export const advisorMode = (): "ai" | "guided" => (advisorLive() ? "ai" : "guided");

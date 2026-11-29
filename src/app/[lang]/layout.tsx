@@ -13,7 +13,7 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 import { Header, SocialRail } from "@/components/Header";
 import { Footer, WhatsAppFloat } from "@/components/Footer";
 import { AdvisorWidget } from "@/components/advisor/AdvisorWidget";
-import { advisorEnabled } from "@/lib/advisor/config";
+import { advisorMode } from "@/lib/advisor/config";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
 // calligraphic Arabic for the Arabic "Arganista" name
@@ -63,7 +63,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             <Footer />
             <CartDrawer />
             <WhatsAppFloat />
-            {advisorEnabled() && <AdvisorWidget />}
+            <AdvisorWidget mode={advisorMode()} />
             <SocialRail />
           </CartProvider>
           </CatalogProvider>

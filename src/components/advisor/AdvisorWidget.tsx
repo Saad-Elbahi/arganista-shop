@@ -9,6 +9,7 @@ import { useCart } from "@/components/cart/CartProvider";
 import { Price } from "@/components/Price";
 import { CloseIcon, WhatsAppIcon } from "@/components/icons";
 import type { Product } from "@/data/products";
+import { GuidedBody } from "./GuidedBody";
 
 type Msg = { role: "user" | "assistant"; text: string };
 
@@ -28,7 +29,8 @@ const Send = (p: React.SVGProps<SVGSVGElement>) => (
 );
 
 /** "Conseil beauté" chat: Nour, the Arganista AI advisor, recommends real catalog products. */
-export function AdvisorWidget() {
+export function AdvisorWidget({ mode = "ai" }: { mode?: "ai" | "guided" }) {
+  const guided = mode === "guided";
   const { t: dict, lang } = useI18n();
   const t = dict.advisor;
   const [open, setOpen] = useState(false);
@@ -140,9 +142,9 @@ export function AdvisorWidget() {
               <p className="truncate text-[15px] font-medium">
                 {t.name} · {t.title}
               </p>
-              <p className="truncate text-xs text-cream/70">{t.status}</p>
+              <p className="truncate text-xs text-cream/70">{guided ? t.guideStatus : t.status}</p>
             </div>
-            {msgs.length > 0 && (
+            {!guided && msgs.length > 0 && (
               <button onClick={reset} className="rounded-full px-2.5 py-1 text-[11px] text-cream/80 hover:bg-cream/10">
                 {t.reset}
               </button>
@@ -152,6 +154,10 @@ export function AdvisorWidget() {
             </button>
           </div>
 
+          {guided ? (
+            <GuidedBody />
+          ) : (
+          <>
           {/* messages */}
           <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-[#faf7f2] px-4 py-4">
             <Bubble role="assistant">{t.intro}</Bubble>
@@ -204,13 +210,15 @@ export function AdvisorWidget() {
             </div>
             <p className="mt-2 text-center text-[10.5px] leading-snug text-taupe">{t.disclaimer}</p>
           </form>
+          </>
+          )}
         </div>
       )}
     </>
   );
 }
 
-function Bubble({ role, children }: { role: "user" | "assistant"; children: React.ReactNode }) {
+export function Bubble({ role, children }: { role: "user" | "assistant"; children: React.ReactNode }) {
   return role === "user" ? (
     <div className="flex justify-end">
       <p className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-ee-md bg-leaf px-3.5 py-2.5 text-[14.5px] text-cream">{children}</p>
@@ -280,7 +288,7 @@ function Answer({ text, typing, history }: { text: string; typing: boolean; hist
   );
 }
 
-function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product }: { product: Product }) {
   const { t: dict, lang, href } = useI18n();
   const { add } = useCart();
   const [added, setAdded] = useState(false);
