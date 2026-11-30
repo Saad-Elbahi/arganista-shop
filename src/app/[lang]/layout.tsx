@@ -13,6 +13,7 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 import { Header, SocialRail } from "@/components/Header";
 import { Footer, WhatsAppFloat } from "@/components/Footer";
 import { AdvisorWidget } from "@/components/advisor/AdvisorWidget";
+import { ScrollTopOnLoad } from "@/components/ScrollTopOnLoad";
 import { advisorMode } from "@/lib/advisor/config";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -62,6 +63,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             <main className="flex-1">{children}</main>
             <Footer />
             <CartDrawer />
+            <ScrollTopOnLoad />
             <WhatsAppFloat />
             <AdvisorWidget mode={advisorMode()} />
             <SocialRail />

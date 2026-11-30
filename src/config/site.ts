@@ -1,8 +1,8 @@
 // Store settings — edit these before going live.
 export const site = {
   name: "Arganista",
-  // WhatsApp number that receives orders, international format without "+" (placeholder).
-  whatsapp: "212600000000",
+  // WhatsApp number that receives orders, international format without "+" (same as the shop phone 07 19 30 81 44).
+  whatsapp: "212719308144",
   email: "contact@arganista.ma",
   instagram: "https://www.instagram.com/arganistacosmetics/",
   facebook: "https://facebook.com/",

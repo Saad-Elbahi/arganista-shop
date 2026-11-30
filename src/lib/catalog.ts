@@ -100,7 +100,8 @@ export async function getCatalog(): Promise<Catalog> {
     products: (prods.data as Row[]).map(rowToProduct).filter((p) => p.variants.length > 0),
     settings: s
       ? {
-          whatsapp: s.whatsapp,
+          // "212600000000" is the database placeholder: use the shop's real number until it is edited in /admin/settings
+          whatsapp: s.whatsapp && s.whatsapp !== "212600000000" ? s.whatsapp : site.whatsapp,
           email: s.email,
           // "Maroc" is the database placeholder: show the real boutique address until it is edited in /admin/settings
           address: s.address && !["Maroc", "Setti Fadma, Vallée de l’Ourika, Maroc"].includes(s.address) ? s.address : site.address,

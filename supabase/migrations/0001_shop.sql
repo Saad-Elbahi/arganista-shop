@@ -106,7 +106,7 @@ create trigger products_touch before update on public.products for each row exec
 -- ───────────────────────── Settings ─────────────────────────
 create table if not exists public.settings (
   id                 int primary key default 1 check (id = 1),
-  whatsapp           text not null default '212600000000',
+  whatsapp           text not null default '212719308144',
   email              text not null default 'contact@arganista.ma',
   address            text not null default 'Village Aghbalou, Setti Fadma, Ourika — Marrakech 42450',
   instagram          text not null default 'https://www.instagram.com/arganistacosmetics/',
