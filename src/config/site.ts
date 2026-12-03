@@ -1,5 +1,10 @@
 // Store settings — edit these before going live.
 export const site = {
+  /**
+   * Maintenance mode: visitors see "coming soon" (/maintenance/[lang]);
+   * anyone signed in to /admin keeps seeing the real shop. Set to false to open the shop.
+   */
+  maintenance: true,
   name: "Arganista",
   // WhatsApp number that receives orders, international format without "+" (same as the shop phone 07 19 30 81 44).
   whatsapp: "212719308144",

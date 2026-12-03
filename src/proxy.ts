@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { defaultLocale, hasLocale, locales } from "@/i18n/config";
+import { site } from "@/config/site";
 
 function pickLocale(req: NextRequest) {
   const saved = req.cookies.get("lang")?.value;
@@ -45,10 +46,23 @@ async function adminGate(req: NextRequest) {
   return res;
 }
 
+/** Signed in to /admin (Supabase session cookie present): the team previews the real shop. */
+const isTeam = (req: NextRequest) => req.cookies.getAll().some((c) => c.name.startsWith("sb-") && c.name.includes("-auth-token"));
+
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   if (pathname === "/admin" || pathname.startsWith("/admin/")) return adminGate(req);
-  if (locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`))) return;
+  if (pathname.startsWith("/maintenance")) return;
+
+  const lang = locales.find((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
+  if (site.maintenance && !isTeam(req)) {
+    // "Coming soon" for visitors; 503 + Retry-After tells Google it is temporary (pages stay indexed)
+    const url = req.nextUrl.clone();
+    url.pathname = `/maintenance/${lang ?? pickLocale(req)}`;
+    url.search = "";
+    return NextResponse.rewrite(url, { status: 503, headers: { "Retry-After": "86400", "Cache-Control": "no-store" } });
+  }
+  if (lang) return;
   req.nextUrl.pathname = `/${pickLocale(req)}${pathname === "/" ? "" : pathname}`;
   return NextResponse.redirect(req.nextUrl);
 }
