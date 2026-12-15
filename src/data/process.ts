@@ -13,7 +13,7 @@ export type ProcessStep = {
   key: string;
   icon: "tree" | "sun" | "stones" | "fire" | "press" | "bottle";
   photo?: string;
-  /** true for free stock photos (not taken at the cooperative): shows "Photo d'illustration" */
+  /** true for free stock photos (not taken at the cooperative) — for our records only, not shown */
   illustrative?: boolean;
   title: L;
   text: L;
@@ -37,7 +37,6 @@ export const processText = {
     en: "The argan tree grows only in Morocco. From its fruit to your bottle takes weeks of patience and gestures passed down from mother to daughter.",
     ar: "شجرة الأركان لا تنبت إلا في المغرب. من ثمرتها إلى قارورتك، أسابيع من الصبر وحركات تتوارثها النساء من الأم إلى البنت.",
   } as L,
-  illustrative: { fr: "Photo d’illustration", en: "Illustrative photo", ar: "صورة توضيحية" } as L,
   stepLabel: { fr: "Étape", en: "Step", ar: "المرحلة" } as L,
   filmTitle: { fr: "Le geste en images", en: "The craft on film", ar: "الحرفة بالصور" } as L,
   visit: { fr: "Voir le geste en vrai : visitez la boutique", en: "See it for real: visit the shop", ar: "شاهدي الحرفة على أرض الواقع: زوري المتجر" } as L,
@@ -72,7 +71,7 @@ export const processSteps: ProcessStep[] = [
   {
     key: "concassage",
     icon: "stones",
-    photo: "/images/process/concassage.jpg", // Pixabay (free licence)
+    photo: "/images/process/concassage-femmes.jpg", // Pixabay (free licence)
     illustrative: true,
     title: { fr: "Le concassage à la main", en: "Cracking by hand", ar: "التكسير باليد" },
     text: {
