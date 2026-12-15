@@ -20,7 +20,7 @@ function AnnouncementBar() {
     return () => clearInterval(id);
   }, [t.announce.length]);
   return (
-    <div className="bg-bark-deep text-[12px] tracking-[0.08em] text-parchment">
+    <div className="bg-leaf-dark text-[12.5px] tracking-[0.04em] text-parchment">
       <div className="relative mx-auto h-9 max-w-7xl overflow-hidden px-4">
         {t.announce.map((m, k) => (
           <p
@@ -58,7 +58,7 @@ function LangSwitcher({ compact = false, up = false }: { compact?: boolean; up?:
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2 rounded-full p-2 text-[11px] font-semibold uppercase tracking-[0.16em] hover:opacity-80"
+        className="flex items-center gap-2 p-2 text-[12px] font-medium uppercase tracking-[0.12em] hover:text-leaf"
         aria-label={t.nav.language}
         aria-expanded={open}
       >
@@ -147,35 +147,31 @@ export function Header() {
   return (
     <>
       <AnnouncementBar />
-      {/* floating pill bar */}
-      <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
-        <div
-          className={`mx-auto grid h-[60px] max-w-[1360px] grid-cols-[1fr_auto_1fr] items-center rounded-full border px-2 text-parchment backdrop-blur-md transition-all duration-300 sm:px-4 ${
-            scrolled ? "border-parchment/20 bg-bark-dark/85 shadow-[0_10px_30px_-12px_rgba(40,20,10,.5)]" : "border-parchment/25 bg-bark/90"
-          }`}
-        >
-          <div className="flex items-center gap-1 sm:gap-2">
-            <button className="flex items-center gap-3 rounded-full p-2 hover:text-white" onClick={() => setMenu(true)} aria-label={t.nav.menu} aria-expanded={menu}>
+      {/* cream bar with the real logo, finished by the green "× × ×" stitching of the boutique sign */}
+      <header className={`sticky top-0 z-40 bg-parchment/95 text-bark backdrop-blur transition-shadow ${scrolled ? "shadow-[0_8px_24px_-18px_rgba(45,35,17,.45)]" : ""}`}>
+        <div className={`mx-auto grid max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center px-3 transition-[height] duration-300 sm:px-6 ${scrolled ? "h-[62px]" : "h-[78px]"}`}>
+          <div className="flex items-center gap-1 sm:gap-3">
+            <button className="flex items-center gap-2 p-2 hover:text-leaf" onClick={() => setMenu(true)} aria-label={t.nav.menu} aria-expanded={menu}>
               <MenuIcon />
-              <span className="hidden text-[11px] font-semibold uppercase tracking-[0.24em] sm:inline">{t.nav.menu}</span>
             </button>
             <LangSwitcher />
           </div>
-          <Link href={href("/")} aria-label="Arganista" className="display text-[17px] tracking-[0.34em] sm:text-[19px]">
-            Arganista
+          <Link href={href("/")} aria-label="Arganista">
+            <Logo className={`transition-all duration-300 ${scrolled ? "h-10" : "h-12 sm:h-[58px]"}`} priority />
           </Link>
           <div className="flex items-center justify-end gap-0.5 sm:gap-2">
-            <button className="rounded-full p-2 hover:text-white" onClick={() => setSearch(true)} aria-label={t.nav.search}>
+            <button className="p-2 hover:text-leaf" onClick={() => setSearch(true)} aria-label={t.nav.search}>
               <SearchIcon width={20} height={20} />
             </button>
-            <button onClick={() => setOpen(true)} className="relative rounded-full p-2 hover:text-white" aria-label={t.nav.cart}>
+            <button onClick={() => setOpen(true)} className="relative p-2 hover:text-leaf" aria-label={t.nav.cart}>
               <BagIcon width={20} height={20} />
               {count > 0 && (
-                <span className="absolute end-0 top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-parchment px-1 text-[10px] font-semibold text-bark-deep">{count}</span>
+                <span className="absolute end-0 top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-leaf px-1 text-[10px] font-semibold text-white">{count}</span>
               )}
             </button>
           </div>
         </div>
+        <div className="stitch opacity-80" aria-hidden />
       </header>
 
       {/* Slide-out menu (all screen sizes) */}

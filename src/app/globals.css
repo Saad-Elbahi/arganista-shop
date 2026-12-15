@@ -26,8 +26,8 @@
   --font-serif: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-sans: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-arabic: var(--font-tajawal), system-ui, sans-serif;
-  /* wide, quiet serif for titles (uppercase, generous letter-spacing) */
-  --font-display: var(--font-marcellus), "Tenor Sans", Georgia, serif;
+  /* elegant serif for titles, in normal case, echoing the handwritten logo */
+  --font-display: var(--font-cormorant), Georgia, serif;
 }
 
 html {
@@ -52,11 +52,11 @@ html[lang="ar"] .font-serif {
 /* Display titles: wide uppercase serif (Latin); Arabic keeps its own font, no tracking */
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.08;
 }
+.display em { font-style: italic; color: var(--color-leaf); }
 html[lang="ar"] .display {
   font-family: var(--font-arabic);
   font-weight: 500;
@@ -64,10 +64,12 @@ html[lang="ar"] .display {
   line-height: 1.4;
 }
 .eyebrow {
-  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: 12px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.08em;
 }
 html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: 13px; }
 
@@ -148,7 +150,7 @@ html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: 13px; }
 /* The "× × ×" stitching from the boutique signage */
 .stitch {
   height: 10px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='10'%3E%3Cpath d='M7 1.5l7 7M14 1.5l-7 7' stroke='%23a5673f' stroke-opacity='.55' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='10'%3E%3Cpath d='M7 1.5l7 7M14 1.5l-7 7' stroke='%2357724a' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: center;
 }
@@ -192,9 +194,8 @@ html[dir="rtl"] .marquee {
   }
   .h-section {
     font-family: var(--font-display);
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    @apply text-[24px] font-normal leading-tight sm:text-[32px];
+    letter-spacing: -0.005em;
+    @apply text-[32px] font-medium leading-[1.1] sm:text-[42px];
   }
   html[lang="ar"] .h-section {
     font-family: var(--font-arabic);
@@ -202,7 +203,7 @@ html[dir="rtl"] .marquee {
     @apply font-medium;
   }
   .btn-bark {
-    @apply inline-flex items-center justify-center gap-3 rounded-full border border-parchment/40 px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-parchment transition hover:bg-parchment hover:text-bark-deep;
+    @apply inline-flex items-center justify-center gap-2 rounded-[4px] border border-bark/40 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-bark transition hover:bg-bark hover:text-parchment;
   }
 }
 

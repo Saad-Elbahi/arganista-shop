@@ -102,14 +102,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       {/* HERO — the Arganista logo writes itself and the argan branch grows */}
       <LogoHero>
         <p className="font-ruqaa text-3xl text-bark/85" lang="ar" dir="rtl">{b.nameAr}</p>
-        <h1 className="display mt-4 text-[15px] tracking-[0.26em] text-bark sm:text-[17px]">{t.home.introTitle}</h1>
+        <h1 className="display mt-3 text-[30px] text-bark sm:text-[38px]">{t.home.introTitle}</h1>
         <p className="eyebrow mt-3 text-leaf">{t.home.heroTag}</p>
-        <a href="#story" className="group mx-auto mt-10 flex w-fit flex-col items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-bark/60 hover:text-bark">
-          {t.home.heroScroll}
-          <svg width="14" height="44" viewBox="0 0 14 44" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden className="transition-transform duration-500 group-hover:translate-y-1.5">
-            <path d="M7 0v42M1 36l6 6 6-6" />
-          </svg>
-        </a>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link href={h("/shop")} className="btn-primary">{t.home.slides[0].cta}</Link>
+          <a href="#story" className="btn-bark">{t.home.storyEyebrow}</a>
+        </div>
       </LogoHero>
 
       {/* STORY — made slowly, by the women of the valley */}
@@ -121,6 +119,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           cta={t.home.storyCta}
           href={h("/about")}
           photo="/images/boutique/interieur.jpg"
+          photoSmall="/images/boutique/etageres.jpg"
           caption={t.home.slowCaption}
         />
       </div>
@@ -129,6 +128,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Signatures
         eyebrow={t.home.signatureEyebrow}
         title={t.home.signatureTitle}
+        cta={t.home.heroScroll}
         items={signatureSlugs
           .map((s) => products.find((p) => p.slug === s))
           .filter((p): p is Product => !!p)

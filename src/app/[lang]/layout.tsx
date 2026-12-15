@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Aref_Ruqaa, Inter, Marcellus, Tajawal } from "next/font/google";
+import { Aref_Ruqaa, Inter, Cormorant_Garamond, Tajawal } from "next/font/google";
 import "../globals.css";
 import { hasLocale, localeDir, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -17,7 +17,7 @@ import { ScrollTopOnLoad } from "@/components/ScrollTopOnLoad";
 import { advisorMode } from "@/lib/advisor/config";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const display = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-marcellus" });
+const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"], variable: "--font-cormorant" });
 // calligraphic Arabic for the Arabic "Arganista" name
 const ruqaa = Aref_Ruqaa({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-ruqaa" });
 const arabic = Tajawal({ subsets: ["arabic"], weight: ["400", "500", "700"], variable: "--font-tajawal" });
