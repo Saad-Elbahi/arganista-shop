@@ -11,6 +11,7 @@ import { ProductTabs } from "@/components/home/ProductTabs";
 import { RitualSplit } from "@/components/home/RitualSplit";
 import { BoutiqueSection } from "@/components/boutique/BoutiqueSection";
 import { Faq } from "@/components/home/Faq";
+import { processText } from "@/data/process";
 import { site as config } from "@/config/site";
 import { SITE_URL, jsonLd } from "@/lib/seo";
 import { ArrowIcon, CashIcon, HandsIcon, LeafIcon, TruckIcon } from "@/components/icons";
@@ -116,8 +117,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           eyebrow={t.home.storyEyebrow}
           title={t.home.storyTitle}
           text={t.home.storyText}
-          cta={t.home.storyCta}
-          href={h("/about")}
+          cta={processText.nav[lang]}
+          href={h("/savoir-faire")}
           photo="/images/boutique/interieur.jpg"
           photoSmall="/images/boutique/etageres.jpg"
           caption={t.home.slowCaption}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { categories } from "@/data/products";
+import { processText } from "@/data/process";
 import { useCatalog } from "@/components/CatalogProvider";
 import { Logo } from "./Logo";
 import { ArrowIcon, FacebookIcon, InstagramIcon, WhatsAppIcon } from "./icons";
@@ -29,7 +30,7 @@ function NewsletterForm() {
 }
 
 export function Footer() {
-  const { t, href } = useI18n();
+  const { t, href, lang } = useI18n();
   const { settings: site } = useCatalog();
   const link = "text-[14.5px] text-parchment/80 hover:text-parchment hover:underline underline-offset-4";
   return (
@@ -51,6 +52,7 @@ export function Footer() {
           <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.24em] text-parchment/60">Arganista</h3>
           <ul className="space-y-3">
             <li><Link href={href("/about")} className={link}>{t.nav.about}</Link></li>
+            <li><Link href={href("/savoir-faire")} className={link}>{processText.nav[lang]}</Link></li>
             <li><Link href={href("/contact")} className={link}>{t.nav.contact}</Link></li>
             <li><Link href={href("/shop")} className={link}>{t.nav.all}</Link></li>
           </ul>

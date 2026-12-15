@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { locales, localeLabels, type Locale } from "@/i18n/config";
 import { categories } from "@/data/products";
+import { processText } from "@/data/process";
 import { useCatalog } from "./CatalogProvider";
 import { useCart } from "./cart/CartProvider";
 import { Logo } from "./Logo";
@@ -122,7 +123,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
 }
 
 export function Header() {
-  const { t, href } = useI18n();
+  const { t, href, lang } = useI18n();
   const { count, setOpen } = useCart();
   const { settings } = useCatalog();
   const pathname = usePathname();
@@ -206,6 +207,7 @@ export function Header() {
             </ul>
             <div className="mt-6 border-t border-line pt-4">
               <Link href={href("/about")} className="block py-3 text-[15px] hover:text-leaf">{t.nav.about}</Link>
+              <Link href={href("/savoir-faire")} className="block py-3 text-[15px] hover:text-leaf">{processText.nav[lang]}</Link>
               <Link href={href("/boutique-ourika")} className="block py-3 text-[15px] hover:text-leaf">{t.store.navLabel}</Link>
               <Link href={href("/contact")} className="block py-3 text-[15px] hover:text-leaf">{t.nav.contact}</Link>
             </div>
