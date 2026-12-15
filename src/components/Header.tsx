@@ -20,7 +20,7 @@ function AnnouncementBar() {
     return () => clearInterval(id);
   }, [t.announce.length]);
   return (
-    <div className="bg-[#0b0b0b] text-[13px] tracking-[0.04em] text-[#f7eedd]">
+    <div className="bg-clay-deep text-[12px] tracking-[0.08em] text-parchment">
       <div className="relative mx-auto h-9 max-w-7xl overflow-hidden px-4">
         {t.announce.map((m, k) => (
           <p
@@ -58,7 +58,7 @@ function LangSwitcher({ compact = false, up = false }: { compact?: boolean; up?:
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2 p-2 text-[12px] font-medium uppercase tracking-[0.12em] hover:text-leaf"
+        className="flex items-center gap-2 rounded-full p-2 text-[11px] font-semibold uppercase tracking-[0.16em] hover:opacity-80"
         aria-label={t.nav.language}
         aria-expanded={open}
       >
@@ -67,7 +67,7 @@ function LangSwitcher({ compact = false, up = false }: { compact?: boolean; up?:
         <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden className={`hidden transition sm:block ${open ? "rotate-180" : ""}`}><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.3" /></svg>
       </button>
       {open && (
-        <ul className={`absolute z-50 min-w-40 ${up ? "bottom-full end-0 mb-1" : "start-0 top-full mt-1"} overflow-hidden rounded-md border border-line bg-white py-1 shadow-lg`}>
+        <ul className={`absolute z-50 min-w-40 ${up ? "bottom-full end-0 mb-1" : "start-0 top-full mt-1"} overflow-hidden rounded-md border border-line bg-white py-1 text-ink shadow-lg`}>
           {locales.map((l) => (
             <li key={l}>
               <Link
@@ -147,25 +147,31 @@ export function Header() {
   return (
     <>
       <AnnouncementBar />
-      <header className={`sticky top-0 z-40 bg-blush-bg/95 backdrop-blur transition-shadow ${scrolled ? "shadow-[0_1px_0_rgba(0,0,0,0.06),0_8px_24px_-16px_rgba(0,0,0,0.25)]" : ""}`}>
-        <div className="mx-auto grid h-[72px] max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-6">
-          <div className="flex items-center gap-1 sm:gap-3">
-            <button className="p-2 hover:text-leaf" onClick={() => setMenu(true)} aria-label={t.nav.menu} aria-expanded={menu}>
+      {/* floating pill bar */}
+      <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
+        <div
+          className={`mx-auto grid h-[60px] max-w-[1360px] grid-cols-[1fr_auto_1fr] items-center rounded-full border px-2 text-parchment backdrop-blur-md transition-all duration-300 sm:px-4 ${
+            scrolled ? "border-parchment/20 bg-clay-dark/85 shadow-[0_10px_30px_-12px_rgba(40,20,10,.5)]" : "border-parchment/25 bg-clay/90"
+          }`}
+        >
+          <div className="flex items-center gap-1 sm:gap-2">
+            <button className="flex items-center gap-3 rounded-full p-2 hover:text-white" onClick={() => setMenu(true)} aria-label={t.nav.menu} aria-expanded={menu}>
               <MenuIcon />
+              <span className="hidden text-[11px] font-semibold uppercase tracking-[0.24em] sm:inline">{t.nav.menu}</span>
             </button>
             <LangSwitcher />
           </div>
-          <Link href={href("/")} aria-label="Arganista">
-            <Logo className="h-11 sm:h-[52px]" priority />
+          <Link href={href("/")} aria-label="Arganista" className="display text-[17px] tracking-[0.34em] sm:text-[19px]">
+            Arganista
           </Link>
           <div className="flex items-center justify-end gap-0.5 sm:gap-2">
-            <button className="p-2 hover:text-leaf" onClick={() => setSearch(true)} aria-label={t.nav.search}>
+            <button className="rounded-full p-2 hover:text-white" onClick={() => setSearch(true)} aria-label={t.nav.search}>
               <SearchIcon width={20} height={20} />
             </button>
-            <button onClick={() => setOpen(true)} className="relative p-2 hover:text-leaf" aria-label={t.nav.cart}>
+            <button onClick={() => setOpen(true)} className="relative rounded-full p-2 hover:text-white" aria-label={t.nav.cart}>
               <BagIcon width={20} height={20} />
               {count > 0 && (
-                <span className="absolute end-0 top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-leaf px-1 text-[10px] font-semibold text-white">{count}</span>
+                <span className="absolute end-0 top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-parchment px-1 text-[10px] font-semibold text-clay-deep">{count}</span>
               )}
             </button>
           </div>

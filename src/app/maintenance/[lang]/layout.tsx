@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Aref_Ruqaa, Inter, Tajawal } from "next/font/google";
+import { Aref_Ruqaa, Inter, Marcellus, Tajawal } from "next/font/google";
 import "../../globals.css";
 import { hasLocale, localeDir, locales } from "@/i18n/config";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const display = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-marcellus" });
 const arabic = Tajawal({ subsets: ["arabic"], weight: ["400", "500", "700"], variable: "--font-tajawal" });
 const ruqaa = Aref_Ruqaa({ subsets: ["arabic"], weight: ["400"], variable: "--font-ruqaa" });
 
@@ -22,7 +23,7 @@ export default async function MaintenanceLayout({ children, params }: LayoutProp
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   return (
-    <html lang={lang} dir={localeDir(lang)} className={`${sans.variable} ${arabic.variable} ${ruqaa.variable} antialiased`}>
+    <html lang={lang} dir={localeDir(lang)} className={`${sans.variable} ${display.variable} ${arabic.variable} ${ruqaa.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );

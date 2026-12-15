@@ -5,9 +5,9 @@
   --color-sand: #efe7da;
   --color-linen: #ffffff;
   --color-blush-bg: #f8eeea;
-  --color-leaf: #2f4f3e;
-  --color-leaf-dark: #213a2d;
-  --color-leaf-soft: #e2e8df;
+  --color-leaf: #8a5238; /* accents now follow the Ourika clay (was green #2f4f3e) */
+  --color-leaf-dark: #6b3d29;
+  --color-leaf-soft: #f3e6da;
   --color-copper: #a5673f;
   --color-copper-soft: #f1e3d6;
   --color-blush: #f4e1de;
@@ -16,11 +16,18 @@
   --color-ink: #1a1b18;
   --color-taupe: #6f6a63;
   --color-line: #ebe4d8;
+  /* Ourika clay: the colour of the boutique's pisé façade */
+  --color-clay: #8a5238;
+  --color-clay-dark: #6b3d29;
+  --color-clay-deep: #4f2c1d;
+  --color-parchment: #f5ebdc;
 
   /* Clean sans-serif throughout (headings and text), like the reference store */
   --font-serif: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-sans: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-arabic: var(--font-tajawal), system-ui, sans-serif;
+  /* wide, quiet serif for titles (uppercase, generous letter-spacing) */
+  --font-display: var(--font-marcellus), "Tenor Sans", Georgia, serif;
 }
 
 html {
@@ -40,6 +47,60 @@ html[lang="ar"] body {
 html[lang="ar"] .font-serif {
   font-family: var(--font-arabic);
   font-weight: 700;
+}
+
+/* Display titles: wide uppercase serif (Latin); Arabic keeps its own font, no tracking */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  line-height: 1.15;
+}
+html[lang="ar"] .display {
+  font-family: var(--font-arabic);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+}
+html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: 13px; }
+
+/* Sketch intro: architect lines draw themselves, then the photos develop like prints */
+.sketch-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sketch-draw 2.4s cubic-bezier(.6,.1,.3,1) forwards;
+}
+.sketch-line.late { animation-delay: .5s; }
+.sketch-line.later { animation-delay: 1s; }
+@keyframes sketch-draw { to { stroke-dashoffset: 0; } }
+.sketch-print {
+  opacity: 0;
+  animation: sketch-print 1.8s ease 1.5s forwards;
+}
+@keyframes sketch-print {
+  from { opacity: 0; filter: sepia(1) contrast(.6) blur(3px); }
+  to { opacity: 1; filter: sepia(.45) saturate(.85) contrast(1.02); }
+}
+.sketch-glow {
+  opacity: 0;
+  animation: sketch-glow 1.2s ease 2.2s forwards;
+}
+@keyframes sketch-glow { to { opacity: 1; } }
+.rise {
+  opacity: 0;
+  animation: rise 1s ease forwards;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .sketch-line, .sketch-print, .sketch-glow, .rise { animation: none; opacity: 1; stroke-dashoffset: 0; }
+  .sketch-print { filter: sepia(.45) saturate(.85); }
 }
 
 /* The "× × ×" stitching from the boutique signage */
@@ -82,13 +143,24 @@ html[dir="rtl"] .marquee {
 /* ───────── Storefront UI (inspired by modern Moroccan beauty retailers) ───────── */
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-[4px] bg-leaf px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-[3px_3px_0_rgba(26,27,24,0.18)] transition hover:bg-leaf-dark disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-[4px] bg-clay px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-parchment transition hover:bg-clay-dark disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2 rounded-[4px] border border-ink px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition hover:bg-ink hover:text-white;
   }
   .h-section {
-    @apply text-[28px] font-normal leading-tight tracking-[-0.02em] sm:text-[38px];
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    @apply text-[24px] font-normal leading-tight sm:text-[32px];
+  }
+  html[lang="ar"] .h-section {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+    @apply font-medium;
+  }
+  .btn-clay {
+    @apply inline-flex items-center justify-center gap-3 rounded-full border border-parchment/40 px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-parchment transition hover:bg-parchment hover:text-clay-deep;
   }
 }
 

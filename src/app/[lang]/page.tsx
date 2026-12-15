@@ -5,7 +5,8 @@ import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { categories, type CategoryKey, type Product } from "@/data/products";
 import { getCatalog } from "@/lib/catalog";
-import { HeroSlider } from "@/components/home/HeroSlider";
+import { SketchHero } from "@/components/home/SketchHero";
+import { SlowStory, Signatures } from "@/components/home/Editorial";
 import { ProductTabs } from "@/components/home/ProductTabs";
 import { RitualSplit } from "@/components/home/RitualSplit";
 import { BoutiqueSection } from "@/components/boutique/BoutiqueSection";
@@ -15,6 +16,7 @@ import { SITE_URL, jsonLd } from "@/lib/seo";
 import { ArrowIcon, CashIcon, HandsIcon, LeafIcon, TruckIcon } from "@/components/icons";
 
 const A = "/images/ambiance/";
+const signatureSlugs = ["huile-argan-cosmetique-bio", "huile-pepins-figue-de-barbarie-bio", "serum-anti-age-argan-figue-vitamine-e", "pate-ghassouline-rose"];
 const originImages = [`${A}argan.jpg`, `${A}saffron.jpg`, `${A}rose.jpg`];
 // large photo shown in the "ritual" panel for each category
 const ritualImages: Record<CategoryKey, string> = {
@@ -97,34 +99,48 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structured)} />
-      {/* PROMO BANNER */}
-      <div className="mx-auto max-w-[1400px] px-3 pt-3 sm:px-6 lg:px-10">
-        <div className="flex flex-col gap-4 rounded-lg bg-leaf-dark px-6 py-5 text-white sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#d9b98f]">{t.home.promoEyebrow}</p>
-            <p className="mt-1 text-2xl font-semibold uppercase tracking-[0.02em] sm:text-[28px]">{t.home.promoTitle}</p>
-            <p className="mt-1 text-sm text-white/80">{t.home.promoText}</p>
-          </div>
-          <Link href={h("/shop")} className="inline-flex w-fit items-center justify-center rounded-full bg-[#d9b98f] px-7 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-leaf-dark transition hover:bg-white">
-            {t.home.promoCta}
-          </Link>
-        </div>
-      </div>
+      {/* HERO — sketch of the boutique drawing itself on Ourika clay */}
+      <SketchHero alt={b.name}>
+        <h1>
+          <span className="display block text-[30px] tracking-[0.32em] sm:text-[42px]">Arganista</span>
+          <span className="sr-only"> · {t.home.introTitle}</span>
+        </h1>
+        <p className="font-ruqaa mt-2 text-2xl text-parchment/80" lang="ar" dir="rtl">{b.nameAr}</p>
+        <p className="eyebrow mt-5 text-parchment/75">{t.home.heroTag}</p>
+        <a href="#story" className="group mx-auto mt-10 flex w-fit flex-col items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-parchment/70 hover:text-parchment">
+          {t.home.heroScroll}
+          <svg width="14" height="44" viewBox="0 0 14 44" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden className="transition-transform duration-500 group-hover:translate-y-1.5">
+            <path d="M7 0v42M1 36l6 6 6-6" />
+          </svg>
+        </a>
+      </SketchHero>
 
-      {/* HERO */}
-      <div className="mt-3">
-        <HeroSlider
-          slides={[
-            { image: `${A}hero.jpg`, ...t.home.slides[0], href: h("/shop"), tone: "dark", flip: true, split: true, position: "center 35%" },
-            { image: `${A}argan.jpg`, ...t.home.slides[1], href: h("/shop?c=huiles"), tone: "light" },
-            { image: `${A}oil-pour.jpg`, ...t.home.slides[2], href: h("/shop?c=terroir"), tone: "light", flip: true },
-          ]}
+      {/* STORY — made slowly, by the women of the valley */}
+      <div id="story" className="scroll-mt-24">
+        <SlowStory
+          eyebrow={t.home.storyEyebrow}
+          title={t.home.storyTitle}
+          text={t.home.storyText}
+          cta={t.home.storyCta}
+          href={h("/about")}
+          photo="/images/boutique/interieur.jpg"
+          caption={t.home.slowCaption}
         />
       </div>
 
+      {/* SIGNATURES — big numbered product features */}
+      <Signatures
+        eyebrow={t.home.signatureEyebrow}
+        title={t.home.signatureTitle}
+        items={signatureSlugs
+          .map((s) => products.find((p) => p.slug === s))
+          .filter((p): p is Product => !!p)
+          .map((p) => ({ href: h(`/product/${p.slug}`), name: p.name[lang], line: p.tagline[lang], image: p.images[0] }))}
+      />
+
       {/* INTRO + CATEGORY BUBBLES */}
       <section className="mx-auto max-w-[1400px] px-6 pb-4 pt-16 text-center lg:px-16">
-        <h1 className="text-[22px] font-normal tracking-[-0.01em] sm:text-[26px]">{t.home.introTitle}</h1>
+        <h2 className="h-section">{t.home.introTitle}</h2>
         <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-taupe">{t.home.introText}</p>
         <ul className="no-scrollbar -mx-6 mt-12 flex snap-x gap-6 overflow-x-auto px-6 sm:gap-10 lg:mx-0 lg:justify-center lg:overflow-visible lg:px-0">
           {categories.map((c) => (
