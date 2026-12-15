@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { alternates } from "@/lib/seo";
-import { processSteps, processText as T, processVideo, women } from "@/data/process";
+import { processSteps, processText as T, processVideo } from "@/data/process";
 import { StepArt } from "@/components/process/StepArt";
 import { Khatam, StarDivider } from "@/components/moroccan/Ornaments";
 import { ArrowIcon } from "@/components/icons";
@@ -95,38 +95,6 @@ export default async function ProcessPage({ params }: PageProps<"/[lang]/savoir-
           </div>
         </section>
       )}
-
-      {/* THE WOMEN */}
-      <section className="bg-bark px-6 py-20 text-parchment sm:py-24">
-        <div className="mx-auto max-w-[1100px]">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
-            <div>
-              <p className="eyebrow text-parchment/70"><Khatam size={16} /> {T.womenEyebrow[lang]}</p>
-              <h2 className="display mt-4 text-[38px] sm:text-[50px]">{T.womenTitle[lang]}</h2>
-              <p className="mt-6 max-w-lg text-[15.5px] leading-[1.85] text-parchment/80">{T.womenText[lang]}</p>
-              {women.length === 0 && <p className="font-display mt-6 border-s-2 border-parchment/40 ps-4 text-[20px] italic text-parchment/75">{T.womenSoon[lang]}</p>}
-            </div>
-            <div className="arch relative mx-auto aspect-[4/5] w-full max-w-[360px] overflow-hidden">
-              <Image src="/images/boutique/interieur.jpg" alt="" fill sizes="360px" className="object-cover" />
-            </div>
-          </div>
-
-          {women.length > 0 && (
-            <ul className="mt-16 grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-4">
-              {women.map((w) => (
-                <li key={w.name} className="text-center">
-                  <div className="arch relative mx-auto aspect-[3/4] overflow-hidden border-4 border-parchment/15">
-                    <Image src={w.photo} alt={w.name} fill sizes="260px" className="object-cover" />
-                  </div>
-                  <p className="display mt-4 text-[22px]">{w.name}</p>
-                  <p className="text-[13px] text-parchment/65">{w.role[lang]}</p>
-                  {w.quote && <p className="font-display mt-2 text-[17px] italic text-parchment/85">“{w.quote[lang]}”</p>}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </section>
 
       {/* NEXT */}
       <section className="bg-parchment px-6 py-16 text-center">

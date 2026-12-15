@@ -5,7 +5,6 @@ import type { Locale } from "@/i18n/config";
  * Steps without a real photo show a drawn illustration (see icon). To use a real photo of the
  * cooperative, drop it in public/images/process/ and set `photo` on the step.
  * To add a short film, set `video` (an .mp4 in public/videos/ or a YouTube "embed" URL).
- * Portraits of the women: add them to `women` ONLY with each woman's consent.
  */
 
 type L = Record<Locale, string>;
@@ -22,8 +21,6 @@ export type ProcessStep = {
 };
 
 export const processVideo: string | null = null;
-
-export const women: { name: string; role: L; photo: string; quote?: L }[] = [];
 
 export const processText = {
   nav: { fr: "De l’arbre au flacon", en: "From tree to bottle", ar: "من الشجرة إلى القارورة" } as L,
@@ -43,18 +40,6 @@ export const processText = {
   illustrative: { fr: "Photo d’illustration", en: "Illustrative photo", ar: "صورة توضيحية" } as L,
   stepLabel: { fr: "Étape", en: "Step", ar: "المرحلة" } as L,
   filmTitle: { fr: "Le geste en images", en: "The craft on film", ar: "الحرفة بالصور" } as L,
-  womenEyebrow: { fr: "Les mains derrière chaque flacon", en: "The hands behind every bottle", ar: "الأيادي وراء كل قارورة" } as L,
-  womenTitle: { fr: "Les femmes de la coopérative", en: "The women of the cooperative", ar: "نساء التعاونية" } as L,
-  womenText: {
-    fr: "Arganista est née d’une coopérative de femmes de la vallée de l’Ourika. Leur travail fait vivre leurs familles et garde vivant un savoir-faire amazigh. Chaque achat soutient directement ce travail.",
-    en: "Arganista was born from a women’s cooperative in the Ourika Valley. Their work supports their families and keeps an Amazigh craft alive. Every purchase directly supports this work.",
-    ar: "وُلدت أركانيستا من تعاونية نسائية في وادي أوريكا. عملهن يعيل أسرهن ويحافظ على مهارة أمازيغية حيّة. كل شراء يدعم هذا العمل مباشرة.",
-  } as L,
-  womenSoon: {
-    fr: "Bientôt ici : les portraits des femmes qui ont accepté de se présenter.",
-    en: "Coming soon: portraits of the women who agreed to introduce themselves.",
-    ar: "قريبًا هنا: صور النساء اللواتي قبلن التعريف بأنفسهن.",
-  } as L,
   visit: { fr: "Voir le geste en vrai : visitez la boutique", en: "See it for real: visit the shop", ar: "شاهدي الحرفة على أرض الواقع: زوري المتجر" } as L,
   shop: { fr: "Découvrir nos huiles", en: "Discover our oils", ar: "اكتشفي زيوتنا" } as L,
 };
