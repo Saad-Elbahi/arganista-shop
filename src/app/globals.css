@@ -5,9 +5,10 @@
   --color-sand: #efe7da;
   --color-linen: #ffffff;
   --color-blush-bg: #f8eeea;
-  --color-leaf: #8a5238; /* accents now follow the Ourika clay (was green #2f4f3e) */
-  --color-leaf-dark: #6b3d29;
-  --color-leaf-soft: #f3e6da;
+  /* Arganista brand colours, taken from the logo: leaf green + script brown + cream */
+  --color-leaf: #57724a;
+  --color-leaf-dark: #3f5636;
+  --color-leaf-soft: #e7ede0;
   --color-copper: #a5673f;
   --color-copper-soft: #f1e3d6;
   --color-blush: #f4e1de;
@@ -16,11 +17,10 @@
   --color-ink: #1a1b18;
   --color-taupe: #6f6a63;
   --color-line: #ebe4d8;
-  /* Ourika clay: the colour of the boutique's pisé façade */
-  --color-clay: #8a5238;
-  --color-clay-dark: #6b3d29;
-  --color-clay-deep: #4f2c1d;
-  --color-parchment: #f5ebdc;
+  --color-bark: #4a3a1c; /* the brown of the "Arganista" script */
+  --color-bark-dark: #3b2e16;
+  --color-bark-deep: #2d2311;
+  --color-parchment: #f7f1e6;
 
   /* Clean sans-serif throughout (headings and text), like the reference store */
   --font-serif: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -98,6 +98,48 @@ html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: 13px; }
   animation: rise 1s ease forwards;
 }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* Animated logo: the name writes itself, then the argan branch grows and sways */
+.logo-write {
+  -webkit-mask-image: linear-gradient(90deg, #000 42%, transparent 58%);
+  mask-image: linear-gradient(90deg, #000 42%, transparent 58%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  animation: logo-write 2.8s cubic-bezier(.45,.05,.35,1) .4s forwards;
+}
+@keyframes logo-write { to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+.logo-grow {
+  clip-path: inset(62% 66% 36% 32%);
+  opacity: 0;
+  transform-origin: 33% 63%;
+  animation: logo-grow 1.7s cubic-bezier(.3,.7,.3,1) 2.3s forwards, logo-sway 7s ease-in-out 4s infinite;
+}
+@keyframes logo-grow {
+  from { clip-path: inset(62% 66% 36% 32%); opacity: 0; transform: scale(.8) rotate(-8deg); }
+  30% { opacity: 1; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; transform: none; }
+}
+@keyframes logo-sway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-2.2deg); } }
+.leaf-fall {
+  animation: leaf-fall linear infinite both;
+  top: -6%;
+}
+@keyframes leaf-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translate3d(28px, 55vh, 0) rotate(160deg); }
+  90% { opacity: 1; }
+  100% { transform: translate3d(-12px, 112vh, 0) rotate(320deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-write { animation: none; -webkit-mask-image: none; mask-image: none; }
+  .logo-grow { animation: none; clip-path: none; opacity: 1; }
+  .leaf-fall { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sketch-line, .sketch-print, .sketch-glow, .rise { animation: none; opacity: 1; stroke-dashoffset: 0; }
   .sketch-print { filter: sepia(.45) saturate(.85); }
@@ -143,7 +185,7 @@ html[dir="rtl"] .marquee {
 /* ───────── Storefront UI (inspired by modern Moroccan beauty retailers) ───────── */
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-[4px] bg-clay px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-parchment transition hover:bg-clay-dark disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-[4px] bg-leaf px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:bg-leaf-dark disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2 rounded-[4px] border border-ink px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition hover:bg-ink hover:text-white;
@@ -159,8 +201,8 @@ html[dir="rtl"] .marquee {
     letter-spacing: 0;
     @apply font-medium;
   }
-  .btn-clay {
-    @apply inline-flex items-center justify-center gap-3 rounded-full border border-parchment/40 px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-parchment transition hover:bg-parchment hover:text-clay-deep;
+  .btn-bark {
+    @apply inline-flex items-center justify-center gap-3 rounded-full border border-parchment/40 px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-parchment transition hover:bg-parchment hover:text-bark-deep;
   }
 }
 

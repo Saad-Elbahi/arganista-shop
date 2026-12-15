@@ -33,7 +33,7 @@ export function Footer() {
   const { settings: site } = useCatalog();
   const link = "text-[14.5px] text-parchment/80 hover:text-parchment hover:underline underline-offset-4";
   return (
-    <footer className="bg-clay-deep text-parchment">
+    <footer className="bg-bark-deep text-parchment">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-6 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1.5fr] lg:px-10">
         <div>
           <Logo className="h-16" light />
@@ -69,9 +69,9 @@ export function Footer() {
           <p className="mt-3 text-sm text-parchment/70">{t.home.newsletterText}</p>
           <NewsletterForm />
           <div className="mt-6 flex gap-2">
-            <a href={site.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="rounded-full border border-parchment/25 p-2.5 hover:border-parchment hover:bg-parchment hover:text-clay-deep"><FacebookIcon width={16} height={16} /></a>
-            <a href={site.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="rounded-full border border-parchment/25 p-2.5 hover:border-parchment hover:bg-parchment hover:text-clay-deep"><InstagramIcon width={16} height={16} /></a>
-            <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="rounded-full border border-parchment/25 p-2.5 hover:border-parchment hover:bg-parchment hover:text-clay-deep"><WhatsAppIcon width={16} height={16} /></a>
+            <a href={site.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="rounded-full border border-parchment/25 p-2.5 hover:border-parchment hover:bg-parchment hover:text-bark-deep"><FacebookIcon width={16} height={16} /></a>
+            <a href={site.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="rounded-full border border-parchment/25 p-2.5 hover:border-parchment hover:bg-parchment hover:text-bark-deep"><InstagramIcon width={16} height={16} /></a>
+            <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="rounded-full border border-parchment/25 p-2.5 hover:border-parchment hover:bg-parchment hover:text-bark-deep"><WhatsAppIcon width={16} height={16} /></a>
           </div>
         </div>
       </div>

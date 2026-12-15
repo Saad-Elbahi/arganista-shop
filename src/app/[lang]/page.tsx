@@ -5,7 +5,7 @@ import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { categories, type CategoryKey, type Product } from "@/data/products";
 import { getCatalog } from "@/lib/catalog";
-import { SketchHero } from "@/components/home/SketchHero";
+import { LogoHero } from "@/components/home/LogoHero";
 import { SlowStory, Signatures } from "@/components/home/Editorial";
 import { ProductTabs } from "@/components/home/ProductTabs";
 import { RitualSplit } from "@/components/home/RitualSplit";
@@ -99,21 +99,18 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structured)} />
-      {/* HERO — sketch of the boutique drawing itself on Ourika clay */}
-      <SketchHero alt={b.name}>
-        <h1>
-          <span className="display block text-[30px] tracking-[0.32em] sm:text-[42px]">Arganista</span>
-          <span className="sr-only"> · {t.home.introTitle}</span>
-        </h1>
-        <p className="font-ruqaa mt-2 text-2xl text-parchment/80" lang="ar" dir="rtl">{b.nameAr}</p>
-        <p className="eyebrow mt-5 text-parchment/75">{t.home.heroTag}</p>
-        <a href="#story" className="group mx-auto mt-10 flex w-fit flex-col items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-parchment/70 hover:text-parchment">
+      {/* HERO — the Arganista logo writes itself and the argan branch grows */}
+      <LogoHero>
+        <p className="font-ruqaa text-3xl text-bark/85" lang="ar" dir="rtl">{b.nameAr}</p>
+        <h1 className="display mt-4 text-[15px] tracking-[0.26em] text-bark sm:text-[17px]">{t.home.introTitle}</h1>
+        <p className="eyebrow mt-3 text-leaf">{t.home.heroTag}</p>
+        <a href="#story" className="group mx-auto mt-10 flex w-fit flex-col items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-bark/60 hover:text-bark">
           {t.home.heroScroll}
           <svg width="14" height="44" viewBox="0 0 14 44" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden className="transition-transform duration-500 group-hover:translate-y-1.5">
             <path d="M7 0v42M1 36l6 6 6-6" />
           </svg>
         </a>
-      </SketchHero>
+      </LogoHero>
 
       {/* STORY — made slowly, by the women of the valley */}
       <div id="story" className="scroll-mt-24">
@@ -140,7 +137,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {/* INTRO + CATEGORY BUBBLES */}
       <section className="mx-auto max-w-[1400px] px-6 pb-4 pt-16 text-center lg:px-16">
-        <h2 className="h-section">{t.home.introTitle}</h2>
+        <h2 className="h-section">{t.home.shopByCategory}</h2>
         <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-taupe">{t.home.introText}</p>
         <ul className="no-scrollbar -mx-6 mt-12 flex snap-x gap-6 overflow-x-auto px-6 sm:gap-10 lg:mx-0 lg:justify-center lg:overflow-visible lg:px-0">
           {categories.map((c) => (

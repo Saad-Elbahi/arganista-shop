@@ -20,7 +20,7 @@ function AnnouncementBar() {
     return () => clearInterval(id);
   }, [t.announce.length]);
   return (
-    <div className="bg-clay-deep text-[12px] tracking-[0.08em] text-parchment">
+    <div className="bg-bark-deep text-[12px] tracking-[0.08em] text-parchment">
       <div className="relative mx-auto h-9 max-w-7xl overflow-hidden px-4">
         {t.announce.map((m, k) => (
           <p
@@ -151,7 +151,7 @@ export function Header() {
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
         <div
           className={`mx-auto grid h-[60px] max-w-[1360px] grid-cols-[1fr_auto_1fr] items-center rounded-full border px-2 text-parchment backdrop-blur-md transition-all duration-300 sm:px-4 ${
-            scrolled ? "border-parchment/20 bg-clay-dark/85 shadow-[0_10px_30px_-12px_rgba(40,20,10,.5)]" : "border-parchment/25 bg-clay/90"
+            scrolled ? "border-parchment/20 bg-bark-dark/85 shadow-[0_10px_30px_-12px_rgba(40,20,10,.5)]" : "border-parchment/25 bg-bark/90"
           }`}
         >
           <div className="flex items-center gap-1 sm:gap-2">
@@ -171,7 +171,7 @@ export function Header() {
             <button onClick={() => setOpen(true)} className="relative rounded-full p-2 hover:text-white" aria-label={t.nav.cart}>
               <BagIcon width={20} height={20} />
               {count > 0 && (
-                <span className="absolute end-0 top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-parchment px-1 text-[10px] font-semibold text-clay-deep">{count}</span>
+                <span className="absolute end-0 top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-parchment px-1 text-[10px] font-semibold text-bark-deep">{count}</span>
               )}
             </button>
           </div>

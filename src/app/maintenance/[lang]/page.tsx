@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { hasLocale, locales, type Locale } from "@/i18n/config";
 import { site } from "@/config/site";
-import { SketchHero } from "@/components/home/SketchHero";
+import { LogoHero } from "@/components/home/LogoHero";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 
 /** "Coming soon" page shown to visitors while the shop is being finished (see MAINTENANCE in src/proxy.ts). */
@@ -47,24 +47,23 @@ export default async function MaintenancePage({ params }: PageProps<"/maintenanc
   const fill = (s: string) => s.replace("{open}", b.opens).replace("{close}", b.closes);
 
   return (
-    <main className="min-h-screen bg-clay text-parchment">
-      <SketchHero alt={b.name}>
-        <p className="display text-[22px] tracking-[0.34em]">Arganista</p>
-        <p className="eyebrow mt-3 text-parchment/70">{t.eyebrow}</p>
+    <main className="min-h-screen bg-parchment text-bark">
+      <LogoHero>
+        <p className="eyebrow text-leaf">{t.eyebrow}</p>
         <h1 className="display mx-auto mt-5 max-w-2xl text-[26px] sm:text-[38px]">{t.title}</h1>
-        <p className="font-ruqaa mt-3 text-3xl text-parchment/85" lang="ar" dir="rtl">{b.nameAr}</p>
-        <p className="mx-auto mt-6 max-w-lg text-[15px] font-light leading-[1.85] text-parchment/85">{t.text}</p>
+        <p className="font-ruqaa mt-3 text-3xl text-bark/85" lang="ar" dir="rtl">{b.nameAr}</p>
+        <p className="mx-auto mt-6 max-w-lg text-[15px] font-light leading-[1.85] text-bark/80">{t.text}</p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-parchment px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-clay-deep hover:bg-white">
+          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-leaf px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-white hover:bg-leaf-dark">
             <WhatsAppIcon width={17} height={17} /> {t.whatsapp}
           </a>
-          <a href={site.instagram} target="_blank" rel="noreferrer" className="btn-clay">
+          <a href={site.instagram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-bark/30 px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] hover:border-bark hover:bg-bark hover:text-parchment">
             <InstagramIcon width={16} height={16} /> Instagram
           </a>
         </div>
-      </SketchHero>
+      </LogoHero>
 
-      <section className="border-t border-parchment/15 bg-clay-dark">
+      <section className="bg-bark text-parchment">
         <div className="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-12 sm:flex-row sm:items-end sm:justify-between">
           <div className="text-sm">
             <p className="eyebrow text-parchment/60">{t.visit}</p>

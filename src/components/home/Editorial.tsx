@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/icons";
 
-/** "Made slowly" story block on clay, followed by a full-bleed boutique photo that melts into the clay. */
+/** "Made slowly" story block on bark, followed by a full-bleed boutique photo that melts into the bark. */
 export function SlowStory({ eyebrow, title, text, cta, href, photo, caption }: {
   eyebrow: string;
   title: string;
@@ -13,19 +13,19 @@ export function SlowStory({ eyebrow, title, text, cta, href, photo, caption }: {
   caption: string;
 }) {
   return (
-    <section className="bg-clay text-parchment">
+    <section className="bg-bark text-parchment">
       <div className="mx-auto max-w-[1200px] px-6 pb-16 pt-20 sm:pt-28 lg:px-10">
         <p className="eyebrow text-parchment/70">{eyebrow}</p>
         <h2 className="display mt-5 max-w-3xl text-[30px] sm:text-[46px]">{title}</h2>
         <div className="mt-8 h-px w-full bg-parchment/25" />
         <p className="mt-8 max-w-xl text-[15.5px] font-light leading-[1.9] text-parchment/85">{text}</p>
-        <Link href={href} className="btn-clay mt-9">
+        <Link href={href} className="btn-bark mt-9">
           {cta} <ArrowIcon width={15} height={15} />
         </Link>
       </div>
       <div className="relative h-[68vh] min-h-[380px] w-full">
         <Image src={photo} alt="" fill sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-clay via-clay/10 to-clay" />
+        <div className="absolute inset-0 bg-gradient-to-b from-bark via-bark/10 to-bark" />
         <p className="display absolute bottom-10 start-6 max-w-xl text-[22px] text-parchment sm:start-10 sm:text-[30px] lg:start-[max(2.5rem,calc((100vw-1200px)/2+2.5rem))]">{caption}</p>
       </div>
     </section>
@@ -40,7 +40,7 @@ export function Signatures({ eyebrow, title, items }: {
 }) {
   const total = String(items.length).padStart(2, "0");
   return (
-    <section className="bg-clay pb-24 text-parchment">
+    <section className="bg-bark pb-24 text-parchment">
       <div className="mx-auto max-w-[1200px] px-6 lg:px-10">
         <div className="flex items-end justify-between gap-6 border-b border-parchment/25 pb-6">
           <div>
