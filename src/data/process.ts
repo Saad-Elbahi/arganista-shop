@@ -14,6 +14,8 @@ export type ProcessStep = {
   key: string;
   icon: "tree" | "sun" | "stones" | "fire" | "press" | "bottle";
   photo?: string;
+  /** true for free stock photos (not taken at the cooperative): shows "Photo d'illustration" */
+  illustrative?: boolean;
   title: L;
   text: L;
   note?: L;
@@ -38,6 +40,7 @@ export const processText = {
     en: "The argan tree grows only in Morocco. From its fruit to your bottle takes weeks of patience and gestures passed down from mother to daughter.",
     ar: "شجرة الأركان لا تنبت إلا في المغرب. من ثمرتها إلى قارورتك، أسابيع من الصبر وحركات تتوارثها النساء من الأم إلى البنت.",
   } as L,
+  illustrative: { fr: "Photo d’illustration", en: "Illustrative photo", ar: "صورة توضيحية" } as L,
   stepLabel: { fr: "Étape", en: "Step", ar: "المرحلة" } as L,
   filmTitle: { fr: "Le geste en images", en: "The craft on film", ar: "الحرفة بالصور" } as L,
   womenEyebrow: { fr: "Les mains derrière chaque flacon", en: "The hands behind every bottle", ar: "الأيادي وراء كل قارورة" } as L,
@@ -60,6 +63,8 @@ export const processSteps: ProcessStep[] = [
   {
     key: "cueillette",
     icon: "tree",
+    photo: "/images/process/cueillette.jpg", // Pixabay (free licence)
+    illustrative: true,
     title: { fr: "La cueillette", en: "The harvest", ar: "الجني" },
     text: {
       fr: "En été, les fruits mûrs de l’arganier tombent d’eux-mêmes. On les ramasse au sol, à la main, sans abîmer l’arbre.",
@@ -70,6 +75,8 @@ export const processSteps: ProcessStep[] = [
   {
     key: "sechage",
     icon: "sun",
+    photo: "/images/process/sechage.jpg", // Pixabay (free licence)
+    illustrative: true,
     title: { fr: "Le séchage", en: "Sun-drying", ar: "التجفيف" },
     text: {
       fr: "Les fruits sèchent plusieurs semaines au soleil, puis on retire la pulpe pour garder la noix, très dure.",
@@ -80,7 +87,8 @@ export const processSteps: ProcessStep[] = [
   {
     key: "concassage",
     icon: "stones",
-    photo: "/images/ambiance/argan.jpg",
+    photo: "/images/process/concassage.jpg", // Pixabay (free licence)
+    illustrative: true,
     title: { fr: "Le concassage à la main", en: "Cracking by hand", ar: "التكسير باليد" },
     text: {
       fr: "C’est l’étape la plus délicate : assises en cercle, les femmes cassent chaque noix entre deux pierres pour en sortir les amandons, sans les briser.",
@@ -107,6 +115,7 @@ export const processSteps: ProcessStep[] = [
     key: "pressage",
     icon: "press",
     photo: "/images/ambiance/oil-pour.jpg",
+    illustrative: true,
     title: { fr: "Le pressage à froid", en: "Cold pressing", ar: "العصر على البارد" },
     text: {
       fr: "Les amandons sont pressés à froid. L’huile repose, puis elle est filtrée pour garder toute sa pureté.",

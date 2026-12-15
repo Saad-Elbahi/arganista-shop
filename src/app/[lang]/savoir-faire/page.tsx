@@ -59,7 +59,12 @@ export default async function ProcessPage({ params }: PageProps<"/[lang]/savoir-
                   <div aria-hidden className="arch absolute -inset-2.5 translate-x-3 translate-y-3 border border-leaf/35 rtl:-translate-x-3" />
                   <div className="arch relative aspect-[4/5] overflow-hidden bg-leaf-soft">
                     {s.photo ? (
-                      <Image src={s.photo} alt={s.title[lang]} fill sizes="(min-width: 1024px) 360px, 80vw" className="object-cover" />
+                      <>
+                        <Image src={s.photo} alt={s.title[lang]} fill sizes="(min-width: 1024px) 360px, 80vw" className="object-cover" />
+                        {s.illustrative && (
+                          <span className="absolute bottom-3 start-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/45 px-2.5 py-1 text-[10.5px] text-white/90 backdrop-blur-sm rtl:translate-x-1/2">{T.illustrative[lang]}</span>
+                        )}
+                      </>
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center p-10 pt-14"><StepArt icon={s.icon} /></div>
                     )}
