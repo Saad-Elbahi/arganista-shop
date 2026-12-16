@@ -281,3 +281,41 @@ html[dir="rtl"] .marquee {
   border-top-left-radius: 9999px;
   border-top-right-radius: 9999px;
 }
+
+/* --- home hero extras: zellige mosaic, golden gleam, oil drop --- */
+.zellige-in { opacity: 0; animation: zellige-in 2.6s ease 3.4s forwards; transform-origin: 300px 330px; }
+@keyframes zellige-in { from { opacity: 0; transform: scale(.96); } to { opacity: .16; transform: none; } }
+.logo-shine {
+  pointer-events: none;
+  -webkit-mask: url(/images/brand/logo-script.png) center / contain no-repeat;
+  mask: url(/images/brand/logo-script.png) center / contain no-repeat;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 226, 160, .95) 48%, rgba(255, 246, 220, 1) 50%, rgba(255, 226, 160, .95) 52%, transparent 62%) 160% 0 / 260% 100% no-repeat;
+  mix-blend-mode: screen;
+  animation: logo-shine 9s ease-in-out 3.6s infinite;
+}
+@keyframes logo-shine { 0% { background-position: 160% 0; } 22%, 100% { background-position: -60% 0; } }
+.oil-drop {
+  opacity: 0;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 35% 35%, #fff1c4 0 14%, #e0b04f 42%, #a86f1d 100%);
+  box-shadow: 0 1px 3px rgba(120, 80, 20, .35);
+  animation: oil-drop 7s cubic-bezier(.55, 0, .8, .4) 5.2s infinite;
+}
+@keyframes oil-drop {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(.2); }
+  12% { opacity: 1; transform: translate(-50%, 0) scale(1, .85); }
+  24% { opacity: 1; transform: translate(-50%, 2px) scale(.9, 1.15); }
+  34% { opacity: 1; transform: translate(-50%, calc(var(--fall, 1) * 100%)) scale(.85, 1.2); }
+  36%, 100% { opacity: 0; transform: translate(-50%, 430%) scale(.6); }
+}
+.oil-drop { --fall: 4.3; }
+.oil-ripple { opacity: 0; animation: oil-ripple 7s ease-out 5.2s infinite; }
+@keyframes oil-ripple {
+  0%, 34% { opacity: 0; transform: translate(-50%, -50%) scale(.1); }
+  36% { opacity: .9; }
+  60%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zellige-in { animation: none; opacity: .16; }
+  .logo-shine, .oil-drop, .oil-ripple { display: none; }
+}
