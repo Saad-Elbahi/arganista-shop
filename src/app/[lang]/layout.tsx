@@ -19,8 +19,8 @@ import { advisorMode } from "@/lib/advisor/config";
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"], variable: "--font-cormorant" });
 // calligraphic Arabic for the Arabic "Arganista" name
-const ruqaa = Aref_Ruqaa({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-ruqaa" });
-const arabic = Tajawal({ subsets: ["arabic"], weight: ["400", "500", "700"], variable: "--font-tajawal" });
+const ruqaa = Aref_Ruqaa({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-ruqaa", preload: false });
+const arabic = Tajawal({ subsets: ["arabic"], weight: ["400", "500", "700"], variable: "--font-tajawal", preload: false });
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));

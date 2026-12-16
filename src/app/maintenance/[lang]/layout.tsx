@@ -6,11 +6,13 @@ import { hasLocale, localeDir, locales } from "@/i18n/config";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"], variable: "--font-cormorant" });
-const arabic = Tajawal({ subsets: ["arabic"], weight: ["400", "500", "700"], variable: "--font-tajawal" });
-const ruqaa = Aref_Ruqaa({ subsets: ["arabic"], weight: ["400"], variable: "--font-ruqaa" });
+const arabic = Tajawal({ subsets: ["arabic"], weight: ["400", "500", "700"], variable: "--font-tajawal", preload: false });
+const ruqaa = Aref_Ruqaa({ subsets: ["arabic"], weight: ["400"], variable: "--font-ruqaa", preload: false });
 
 export const metadata: Metadata = {
   title: "Arganista — Bientôt en ligne",
+  description:
+    "Arganista, coopérative de femmes de la vallée de l’Ourika : huile d’argan bio et cosmétiques naturels du Maroc. Notre boutique en ligne arrive bientôt — commandez dès maintenant sur WhatsApp.",
   icons: { icon: "/images/brand/icon.png" },
 };
 

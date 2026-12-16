@@ -93,6 +93,8 @@ export function LogoHero({ children }: { children: ReactNode }) {
 
           {/* the logo, in two layers */}
           <div className="absolute left-[11%] top-[38%] aspect-[900/535] w-[78%]">
+            {/* faint guide of the script, painted at once (calligraphy guideline; also lets the browser show the logo immediately) */}
+            <Image src="/images/brand/logo-script.png" alt="" fill priority sizes="(min-width: 640px) 410px, 70vw" className="object-contain opacity-[.14]" />
             <Image src="/images/brand/logo-script.png" alt="Arganista" fill priority sizes="(min-width: 640px) 410px, 70vw" className="logo-write object-contain" />
             <Image src="/images/brand/logo-leaf.png" alt="" fill priority sizes="(min-width: 640px) 410px, 70vw" className="logo-grow object-contain" />
           </div>

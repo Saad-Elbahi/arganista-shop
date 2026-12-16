@@ -9,6 +9,7 @@ export function Logo({ className = "h-14", light = false, priority = false }: { 
       width={900}
       height={535}
       priority={priority}
+      sizes="220px"
       className={`w-auto ${className}`}
     />
   );
