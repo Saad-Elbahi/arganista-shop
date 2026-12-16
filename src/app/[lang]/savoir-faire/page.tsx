@@ -72,6 +72,11 @@ export default async function ProcessPage({ params }: PageProps<"/[lang]/savoir-
                   <h2 className="display mt-3 text-[34px] text-bark sm:text-[42px]">{s.title[lang]}</h2>
                   <p className={`mt-4 max-w-md text-[15.5px] leading-[1.85] text-taupe ${flip ? "lg:ms-auto" : ""}`}>{s.text[lang]}</p>
                   {s.note && <p className="font-display mt-4 text-[19px] italic text-leaf">{s.note[lang]}</p>}
+                  {s.credit && (
+                    <p className="mt-3 text-[11px] text-taupe/70">
+                      <a href="https://commons.wikimedia.org/wiki/File:Argan_paste_making_in_Morocco.jpg" target="_blank" rel="noopener noreferrer" className="hover:underline">{s.credit}</a>
+                    </p>
+                  )}
                 </div>
               </li>
             );

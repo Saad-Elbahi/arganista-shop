@@ -15,6 +15,8 @@ export type ProcessStep = {
   photo?: string;
   /** true for free stock photos (not taken at the cooperative) — for our records only, not shown */
   illustrative?: boolean;
+  /** licence credit shown under the step (required for CC BY-SA photos) */
+  credit?: string;
   title: L;
   text: L;
   note?: L;
@@ -83,6 +85,9 @@ export const processSteps: ProcessStep[] = [
   {
     key: "torrefaction",
     icon: "fire",
+    photo: "/images/process/torrefaction.jpg", // Wikimedia Commons, CC BY-SA 4.0
+    illustrative: true,
+    credit: "Photo : RoubinakiM, CC BY-SA 4.0 (Wikimedia Commons)",
     title: { fr: "La torréfaction", en: "Roasting", ar: "التحميص" },
     text: {
       fr: "Pour l’huile alimentaire et l’amlou, les amandons sont doucement torréfiés : c’est ce qui donne ce goût de noisette.",
