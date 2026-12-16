@@ -101,12 +101,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structured)} />
       {/* HERO — the Arganista logo writes itself and the argan branch grows */}
-      <LogoHero
-        products={signatureSlugs
-          .map((s) => products.find((p) => p.slug === s))
-          .filter((p): p is Product => !!p)
-          .map((p) => ({ href: h(`/product/${p.slug}`), name: p.name[lang], image: p.images[0] }))}
-      >
+      <LogoHero>
         <p className="font-ruqaa text-3xl text-bark/85" lang="ar" dir="rtl">{b.nameAr}</p>
         <h1 className="display mt-3 text-[30px] text-bark sm:text-[38px]">{t.home.introTitle}</h1>
         <p className="eyebrow mt-3 text-leaf">{t.home.heroTag}</p>
