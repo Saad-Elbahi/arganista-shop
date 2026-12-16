@@ -71,7 +71,7 @@ export const processSteps: ProcessStep[] = [
   {
     key: "concassage",
     icon: "stones",
-    photo: "/images/process/concassage-femmes.jpg", // Pixabay (free licence)
+    photo: "/images/process/concassage-main.jpg", // Pixabay (free licence)
     illustrative: true,
     title: { fr: "Le concassage à la main", en: "Cracking by hand", ar: "التكسير باليد" },
     text: {
