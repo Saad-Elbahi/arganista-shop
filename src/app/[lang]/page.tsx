@@ -11,6 +11,7 @@ import { ProductTabs } from "@/components/home/ProductTabs";
 import { RitualSplit } from "@/components/home/RitualSplit";
 import { BoutiqueSection } from "@/components/boutique/BoutiqueSection";
 import { Faq } from "@/components/home/Faq";
+import { Souk } from "@/components/home/Souk";
 import { processText } from "@/data/process";
 import { site as config } from "@/config/site";
 import { SITE_URL, jsonLd } from "@/lib/seo";
@@ -36,7 +37,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { products, settings } = await getCatalog();
   const h = (p: string) => `/${lang}${p}`;
   const inCat = (c: CategoryKey) => products.filter((p) => p.category === c);
-  const photo = (slug: string) => products.find((p) => p.slug === slug)?.images[0] ?? products[0]?.images[0] ?? "/images/brand/icon.png";
 
   const best = products.filter((p) => p.badges?.includes("best"));
   const bestSellers: Product[] = [...best, ...products.filter((p) => !best.includes(p) && p.category !== "terroir")];
@@ -111,6 +111,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </LogoHero>
 
+      {/* SOUK — each category is a market stall (awning, lantern, price tag, products on a shelf) */}
+      <Souk lang={lang} products={products} categoryLabels={t.categories} />
+
       {/* STORY — made slowly, by the women of the valley */}
       <div id="story" className="scroll-mt-24">
         <SlowStory
@@ -135,24 +138,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           .filter((p): p is Product => !!p)
           .map((p) => ({ href: h(`/product/${p.slug}`), name: p.name[lang], line: p.tagline[lang], image: p.images[0] }))}
       />
-
-      {/* INTRO + CATEGORY BUBBLES */}
-      <section className="mx-auto max-w-[1400px] px-6 pb-4 pt-16 text-center lg:px-16">
-        <h2 className="h-section">{t.home.shopByCategory}</h2>
-        <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-taupe">{t.home.introText}</p>
-        <ul className="no-scrollbar -mx-6 mt-12 flex snap-x gap-6 overflow-x-auto px-6 sm:gap-10 lg:mx-0 lg:justify-center lg:overflow-visible lg:px-0">
-          {categories.map((c) => (
-            <li key={c.key} className="shrink-0 snap-start">
-              <Link href={h(`/shop?c=${c.key}`)} className="group flex w-[112px] flex-col items-center gap-4 sm:w-[136px]">
-                <span className="relative block h-[112px] w-[112px] overflow-hidden rounded-full bg-[#f7f6f3] ring-1 ring-black/5 transition group-hover:ring-2 group-hover:ring-leaf sm:h-[136px] sm:w-[136px]">
-                  <Image src={photo(c.slug)} alt="" fill sizes="136px" className="scale-[1.35] object-cover transition-transform duration-500 group-hover:scale-[1.45]" />
-                </span>
-                <span className="text-[12px] font-semibold uppercase tracking-[0.12em]">{t.categories[c.key]}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
 
       {/* TABBED PRODUCTS 1 */}
       <ProductTabs

@@ -371,3 +371,74 @@ html[dir="rtl"] .marquee {
   .dust { display: none; }
   .rise-stagger > * { animation: none; opacity: 1; }
 }
+
+/* ── home: "le souk" — category stalls with awnings, lanterns and kraft tags ── */
+.souk-street {
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(232, 190, 110, .22), transparent 70%),
+    linear-gradient(#f7f1e6, #f3e9d6);
+}
+.souk-stall { transition: transform .5s cubic-bezier(.2,.7,.3,1); }
+.souk-stall:hover { transform: translateY(-6px); }
+.souk-awning {
+  border-radius: 6px 6px 0 0;
+  background:
+    linear-gradient(rgba(255,255,255,.18), rgba(0,0,0,.12)),
+    repeating-linear-gradient(90deg, var(--awning) 0 26px, #f7efe0 26px 52px);
+  /* scalloped bottom edge */
+  -webkit-mask: radial-gradient(14px at 13px 100%, transparent 98%, #000) 0 0 / 26px 100% repeat-x;
+  mask: radial-gradient(14px at 13px 100%, transparent 98%, #000) 0 0 / 26px 100% repeat-x;
+  box-shadow: 0 6px 10px -6px rgba(0,0,0,.3);
+  transform-origin: top;
+  transition: transform .5s ease;
+}
+.souk-stall:hover .souk-awning { transform: scaleY(1.08); }
+.souk-wall {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(#ead9bb, #e2cda8);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 18px 30px -18px rgba(74,58,28,.45);
+}
+.souk-niche {
+  background: radial-gradient(ellipse 75% 65% at 50% 62%, #fffefa 0 38%, #f4ead6 85%);
+  box-shadow: inset 0 0 0 3px #f7f1e6, inset 0 0 0 4px rgba(165,103,63,.35), inset 0 10px 24px rgba(74,58,28,.18);
+}
+.souk-shelf {
+  border-radius: 2px;
+  background: linear-gradient(#a87a4a, #7a5430 60%, #5e3f22);
+  box-shadow: 0 6px 8px -4px rgba(45,35,17,.45);
+}
+.souk-item { transition: transform .45s cubic-bezier(.2,.7,.3,1); }
+.souk-stall:hover .souk-item { transform: translateY(-6px); }
+.souk-tag {
+  padding: 7px 12px 7px 18px;
+  font-size: 14px;
+  line-height: 1.15;
+  color: #4a3a1c;
+  background: linear-gradient(135deg, #d9b98a, #c9a06a);
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
+  transform: rotate(-7deg);
+  transform-origin: 0 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,.15);
+  animation: souk-tag 5s ease-in-out infinite;
+}
+[dir="rtl"] .souk-tag { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); padding: 7px 18px 7px 12px; transform: rotate(7deg); transform-origin: 100% 50%; animation-name: souk-tag-rtl; }
+@keyframes souk-tag { 0%, 100% { rotate: 0deg; } 50% { rotate: 3deg; } }
+@keyframes souk-tag-rtl { 0%, 100% { rotate: 0deg; } 50% { rotate: -3deg; } }
+.souk-lantern {
+  transform-origin: 50% 0;
+  animation: souk-sway 4.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 205, 110, .55));
+}
+@keyframes souk-sway { 0%, 100% { rotate: -6deg; } 50% { rotate: 6deg; } }
+.souk-flame { animation: souk-flicker 2.2s ease-in-out infinite; }
+@keyframes souk-flicker { 0%, 100% { opacity: 1; } 40% { opacity: .75; } 60% { opacity: .92; } }
+@media (prefers-reduced-motion: reduce) {
+  .souk-lantern, .souk-flame, .souk-tag { animation: none; }
+}
+/* studio photos have a light grey backdrop: brighten, blend into the niche and fade the edges */
+.souk-item img {
+  filter: brightness(1.07) contrast(1.05);
+  -webkit-mask-image: radial-gradient(ellipse 52% 50% at 50% 52%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 52% 50% at 50% 52%, #000 58%, transparent 100%);
+}
